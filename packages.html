@@ -6,6 +6,12 @@
 <title>Packages - Jemtrax</title>
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.packages-2x2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:650px){.packages-2x2{grid-template-columns:1fr}}
+.pkg-card{background:#fff;border:1px solid #EDE6DA;border-radius:18px;padding:22px;text-align:center}
+.pkg-card h2{font-family:'Playfair Display',serif;color:#7A2E1F}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -14,29 +20,32 @@
 </header>
 
 <main class="page">
-<h1>Our Packages</h1>
-<p class="muted">Choose your experience. Prices coming soon — book on WhatsApp for now.</p>
+<h1 style="text-align:center">Our Packages</h1>
+<p class="muted" style="text-align:center">Choose your experience. Prices coming soon.</p>
 
-<section class="grid-3">
-<div class="card">
+<section class="packages-2x2">
+<div class="pkg-card">
 <h2>🍽️ Restaurant</h2>
-<p>Fresh, home-style meals, braai & family platters. Dine with a view of Hartbeespoort.</p>
-<ul class="list"><li>✅ Family meals</li><li>✅ Braai platters</li><li>✅ Drinks & desserts</li></ul>
-<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Restaurant%20at%20Jemtrax">Book Restaurant</a>
+<p>Fresh home-style meals, braai & family platters with Hartbeespoort views.</p>
+<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Restaurant">Book Restaurant</a>
 </div>
 
-<div class="card">
+<div class="pkg-card">
 <h2>💆 Spa</h2>
-<p>Relax, refresh & recharge. Massages, facials & calm spa time.</p>
-<ul class="list"><li>✅ Full body massage</li><li>✅ Facial treatment</li><li>✅ Relaxation session</li></ul>
-<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20Spa%20at%20Jemtrax">Book Spa</a>
+<p>Massages, facials & calm relaxation. Refresh your body & mind.</p>
+<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20Spa">Book Spa</a>
 </div>
 
-<div class="card">
+<div class="pkg-card">
 <h2>🏔️ Adventure</h2>
 <p>Hiking, boat cruise & dam views. Perfect for families & groups.</p>
-<ul class="list"><li>✅ Hiking trails</li><li>✅ Boat cruise</li><li>✅ Dam views & photos</li></ul>
-<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Adventure%20at%20Jemtrax">Book Adventure</a>
+<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Adventure">Book Adventure</a>
+</div>
+
+<div class="pkg-card">
+<h2>🎉 Events</h2>
+<p>Birthdays, family days & celebrations. We plan it, you enjoy it.</p>
+<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20an%20Event">Book Event</a>
 </div>
 </section>
 </main>

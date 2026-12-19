@@ -1,24 +1,65 @@
 <!DOCTYPE html>
-<html>
-<head><title>Jemtrax - Home</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
-<style>.top{text-align:center;padding:22px 12px}.logo{width:56px;height:56px;border-radius:50%;background:#fff;color:#C87D55;line-height:56px;font-size:26px;font-weight:900;margin:auto}.box{max-width:480px;margin:0 auto;padding:12px}.menu-btn{margin:10px 0!important;text-align:left!important;padding:18px!important}.menu-btn small{display:block;font-weight:400;font-size:13px;opacity:.8}</style>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Jemtrax</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{background:#FAF6F0}
+.hero{text-align:center;padding:28px 16px 10px}
+.hero h1{font-family:'Playfair Display',serif;color:#7A2E1F;font-size:28px;margin:8px 0 4px}
+.hero p{color:#6B5B4F;font-size:14px}
+.menu{max-width:520px;margin:18px auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}
+.pro-btn{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #EDE6DA;border-radius:16px;padding:16px 18px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:0.2s}
+.pro-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,0.10);border-color:#D9A441}
+.icon-circle{width:48px;height:48px;min-width:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFF3D6}
+.pro-btn h3{margin:0;color:#222;font-size:16px}
+.pro-btn p{margin:3px 0 0;color:#7A7A7A;font-size:13px}
+.arrow{margin-left:auto;color:#B08900;font-size:20px;font-weight:700}
+.logout-btn{display:block;max-width:520px;margin:16px auto 0;text-align:center;background:#fff;color:#7A2E1F;border:1.5px solid #7A2E1F;border-radius:14px;padding:13px;text-decoration:none;font-weight:700}
+</style>
 </head>
 <body>
-<div class="top"><div class="logo">J</div><h1 style="letter-spacing:6px;margin:6px 0 0">JEMTRAX</h1><p style="font-size:12px;letter-spacing:2px;margin:2px 0">RESTAURANT • SPA • ADVENTURE</p><p id="welcome" style="font-weight:700">Welcome!</p></div>
-<nav><a href="home.html">Home</a><a href="packages.html">Packages</a><a href="job-seeker.html">Job Seeker</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<div class="box">
-<div class="card" style="text-align:center"><h2 style="margin:0">What do you want to do today?</h2><p style="color:#777">Quiet hours = Best prices. We bring the crowd when it's quiet.</p></div>
-<a class="btn menu-btn" href="packages.html">🍽️ Packages & Specials<small>Restaurant • Spa • Adventure — Book in 1 tap</small></a>
-<a class="btn menu-btn" href="job-seeker.html">💼 Job Seeker<small>Apply for Seasonal • Temp • Temp to Permanent • Permanent</small></a>
-<a class="btn menu-btn" href="about.html">🌅 About Jemtrax<small>Our story, Hartbeespoort</small></a>
-<a class="btn menu-btn" href="contact.html">📞 Contact Us<small>Find us in Schoemansville</small></a>
-<button onclick="logout()" style="background:#fff!important;border:2px solid #C87D55!important;color:#C87D55!important;margin-top:10px">Log Out</button>
+<header class="topbar">
+<a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
+<nav><a href="home.html" class="active">Home</a><a href="packages.html">Packages</a><a href="job-seeker.html">Job Seeker</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+
+<div class="hero">
+<h1>What do you want to do today?</h1>
+<p>Quiet hours = Best prices. We bring the crowd when it's quiet.</p>
 </div>
-<div style="background:#C87D55;color:#fff;text-align:center;padding:16px">© 2026 Jemtrax — All Rights Reserved</div>
-<script>
-let u=JSON.parse(localStorage.getItem('jemtrax_current')||'{"name":"Guest"}');
-document.getElementById('welcome').innerText='Welcome, '+u.name+'!';
-function logout(){localStorage.removeItem('jemtrax_current');window.location.href='index.html';}
-</script>
+
+<div class="menu">
+<a class="pro-btn" href="packages.html">
+<span class="icon-circle">🍽️</span>
+<div><h3>Packages & Specials</h3><p>Restaurant • Spa • Adventure — Book in 1 tap</p></div>
+<span class="arrow">›</span>
+</a>
+
+<a class="pro-btn" href="job-seeker.html">
+<span class="icon-circle">💼</span>
+<div><h3>Job Seeker</h3><p>Seasonal • Temp • Temp to Permanent • Permanent</p></div>
+<span class="arrow">›</span>
+</a>
+
+<a class="pro-btn" href="about.html">
+<span class="icon-circle">🌅</span>
+<div><h3>About Jemtrax</h3><p>Our story, Hartbeespoort</p></div>
+<span class="arrow">›</span>
+</a>
+
+<a class="pro-btn" href="contact.html">
+<span class="icon-circle">📞</span>
+<div><h3>Contact Us</h3><p>Find us in Schoemansville</p></div>
+<span class="arrow">›</span>
+</a>
+
+<a class="logout-btn" href="index.html">Log Out</a>
+</div>
+
+<footer><p>© 2026 Jemtrax — All Rights Reserved</p><p>Developer: Matlou Anthea Mathekga | Team: Anthea & Jorison</p></footer>
 </body>
 </html>

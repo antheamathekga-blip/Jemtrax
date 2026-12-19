@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Jemtrax - Customer Login</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
+<style>
+.top{text-align:center;padding:28px 12px}.logo{width:72px;height:72px;border-radius:50%;background:#fff;color:#C87D55;line-height:72px;font-size:32px;font-weight:900;margin:auto}
+.box{max-width:400px;margin:22px auto;padding:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">J</div><h1 style="letter-spacing:6px;margin:8px 0 0">JEMTRAX</h1><p style="font-size:12px;letter-spacing:2px;margin:4px 0">RESTAURANT • SPA • ADVENTURE</p><p style="font-weight:700">WE BRING THE CROWD WHEN IT'S QUIET</p></div>
+<div class="box">
+<h2>Welcome, Diner</h2>
+<p style="color:#777">Sign in to book your table & experience</p>
+<input id="cName" placeholder="Your Name">
+<input id="cPhone" placeholder="Phone / WhatsApp">
+<input id="cPass" type="password" placeholder="Password - any 4 numbers">
+<button onclick="login()">Customer Sign In</button>
+<button onclick="guest()" style="background:#fff!important;border:2px solid #C87D55!important;color:#C87D55!important;margin-top:10px">Continue as Guest</button>
+<p id="msg" style="font-weight:bold"></p>
+<p><a href="job-seeker.html" style="color:#C87D55;text-decoration:none;font-weight:700">Looking for work? Apply as Job Seeker →</a></p>
+</div>
+<div style="background:#C87D55;color:#fff;text-align:center;padding:16px">© 2026 Jemtrax — All Rights Reserved</div>
+<script>
+function login(){let n=document.getElementById('cName').value.trim();let ph=document.getElementById('cPhone').value.trim();let p=document.getElementById('cPass').value.trim();if(!n||!ph){alert('Please type Name and Phone');return;}if(!p){alert('Please type any password, e.g. 1234');return;}localStorage.setItem('jemtrax_current',JSON.stringify({name:n,phone:ph,type:'Customer'}));document.getElementById('msg').innerText='Welcome '+n+'!';setTimeout(()=>window.location.href='home.html',600);}
+function guest(){localStorage.setItem('jemtrax_current',JSON.stringify({name:'Guest',type:'Customer'}));window.location.href='home.html';}
+</script>
+</body>
+</html>

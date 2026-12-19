@@ -1,25 +1,40 @@
 <!DOCTYPE html>
-<html>
-<head><title>Jemtrax - Contact</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
-<style>.top{text-align:center;padding:22px 12px}.logo{width:56px;height:56px;border-radius:50%;background:#fff;color:#C87D55;line-height:56px;font-size:26px;font-weight:900;margin:auto}.box{max-width:480px;margin:0 auto;padding:12px}</style>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Jemtrax</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="top"><div class="logo">J</div><h1 style="letter-spacing:6px;margin:6px 0 0">JEMTRAX</h1><p style="font-size:12px;letter-spacing:2px">CONTACT US</p></div>
-<nav><a href="home.html">Home</a><a href="packages.html">Packages</a><a href="job-seeker.html">Job Seeker</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<div class="box">
-<div class="card" style="text-align:center"><h2 style="margin:0">Talk To Jemtrax</h2><p style="color:#777">We reply on WhatsApp — fastest way.</p><a class="btn" href="https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H" target="_blank">Chat on WhatsApp Group</a></div>
-<div class="card"><h3 style="margin-top:0">Find Us</h3><p style="color:#555;line-height:1.7">📍 Schoemansville, Hartbeespoort<br>North West, South Africa<br><br>🕐 Quiet Hours = Best Prices<br>We bring the crowd when it's quiet.</p></div>
-<div class="card"><h3 style="margin-top:0">Send Us A Message</h3>
-<input id="ctName" placeholder="Your Name *">
-<input id="ctPhone" placeholder="Phone / WhatsApp *">
-<textarea id="ctMsg" placeholder="Your message... e.g. I want to book, I need staff, I want a job"></textarea>
-<button onclick="sendContact()">Send Message</button>
-<p id="ctResult" style="text-align:center;font-weight:bold"></p>
-</div>
-</div>
-<div style="background:#C87D55;color:#fff;text-align:center;padding:16px">© 2026 Jemtrax — All Rights Reserved</div>
-<script>
-function sendContact(){let n=document.getElementById('ctName').value.trim();let ph=document.getElementById('ctPhone').value.trim();let m=document.getElementById('ctMsg').value.trim();if(!n||!ph||!m){alert('Please fill Name, Phone and Message');return;}let msg="🌅 NEW MESSAGE - JEMTRAX\n\n👤 Name: "+n+"\n📞 Phone: "+ph+"\n💬 Message: "+m;try{navigator.clipboard.writeText(msg);}catch(e){}document.getElementById('ctResult').innerText='Opening WhatsApp... Just PASTE + SEND!';window.open("https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H","_blank");}
-</script>
+<header class="topbar">
+<a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
+<nav><a href="home.html">Home</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="contact.html" class="active">Contact</a></nav>
+</header>
+
+<main class="page">
+<section class="card">
+<h1>Contact Us</h1>
+<p class="muted">Message us directly — no group, private chat only.</p>
+<p><b>📍 Location:</b> Hartbeespoort, North West</p>
+<p><b>🕒 Hours:</b> Open Daily</p>
+<br>
+<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20at%20Jemtrax">💬 WhatsApp Jorison - 076 248 9604</a>
+<br><br>
+<a class="btn btn-ghost" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20at%20Jemtrax">💬 WhatsApp Anthea - 070 576 3007</a>
+</section>
+
+<section class="card">
+<h2>Send Us a Message</h2>
+<form action="home.html" autocomplete="off">
+<input type="text" placeholder="Your Name" autocomplete="off" required>
+<input type="tel" placeholder="Your Phone" autocomplete="off" required>
+<textarea placeholder="Your Message" rows="4" required></textarea>
+<button class="btn btn-full" type="submit">Send Message</button>
+</form>
+</section>
+</main>
+<footer><p>© 2026 Jemtrax</p><p>Developer: Matlou Anthea Mathekga | Team: Anthea & Jorison</p></footer>
 </body>
 </html>

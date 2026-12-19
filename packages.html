@@ -1,47 +1,45 @@
 <!DOCTYPE html>
-<html>
-<head><title>Jemtrax - Packages</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
-<style>.top{text-align:center;padding:22px 12px}.logo{width:56px;height:56px;border-radius:50%;background:#fff;color:#C87D55;line-height:56px;font-size:26px;font-weight:900;margin:auto}.box{max-width:480px;margin:0 auto;padding:12px}.price{font-size:22px;font-weight:900;color:#C87D55}</style>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages - Jemtrax</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="top"><div class="logo">J</div><h1 style="letter-spacing:6px;margin:6px 0 0">JEMTRAX</h1><p style="font-size:12px;letter-spacing:2px">PACKAGES & SPECIALS</p></div>
-<nav><a href="home.html">Home</a><a href="packages.html">Packages</a><a href="job-seeker.html">Job Seeker</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-<div class="box">
-<div class="card"><h3 style="margin-top:0">🍽️ Restaurant Special</h3><p class="price">R199 pp</p><p style="color:#777">2-course meal + drink during quiet hours. Schoemansville, Hartbeespoort.</p><button onclick="pick('Restaurant Special - R199 pp')">Book This</button></div>
-<div class="card"><h3 style="margin-top:0">💆 Spa Escape</h3><p class="price">R349 pp</p><p style="color:#777">30 min massage + facial + tea. Relax when it's quiet.</p><button onclick="pick('Spa Escape - R349 pp')">Book This</button></div>
-<div class="card"><h3 style="margin-top:0">🏔️ Adventure Day</h3><p class="price">R499 pp</p><p style="color:#777">Hiking + Boat Cruise + Lunch. Best for groups & families.</p><button onclick="pick('Adventure Day - R499 pp')">Book This</button></div>
+<header class="topbar">
+<a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
+<nav><a href="home.html">Home</a><a href="packages.html" class="active">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
 
-<div class="card"><h3 style="margin-top:0">Book Now</h3>
-<input id="bName" placeholder="Your Name *">
-<input id="bPhone" placeholder="Phone / WhatsApp *">
-<input id="bDate" type="date">
-<select id="bPkg"><option>Restaurant Special - R199 pp</option><option>Spa Escape - R349 pp</option><option>Adventure Day - R499 pp</option></select>
-<input id="bPeople" type="number" placeholder="How many people? e.g. 2">
-<textarea id="bNotes" placeholder="Any notes? e.g. Birthday, allergies"></textarea>
-<button onclick="sendBooking()">Send Booking</button>
-<div id="bookResult" style="display:none;background:#FFF8E8;border:2px solid #E6B86A;padding:14px;margin-top:14px;border-radius:12px">
-<p style="font-weight:800;color:#C87D55;margin:0">Booking ready! If WhatsApp did not open:</p>
-<a href="https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H" target="_blank" style="display:block;background:#E6B86A;color:#3B2F2F;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:800;margin:10px 0">Open WhatsApp Group</a>
-<textarea id="copyBook" readonly style="width:100%;height:130px"></textarea>
-<button onclick="copyAgain()">Copy Booking Again</button>
+<main class="page">
+<h1>Our Packages</h1>
+<p class="muted">Choose your experience. Prices coming soon — book on WhatsApp for now.</p>
+
+<section class="grid-3">
+<div class="card">
+<h2>🍽️ Restaurant</h2>
+<p>Fresh, home-style meals, braai & family platters. Dine with a view of Hartbeespoort.</p>
+<ul class="list"><li>✅ Family meals</li><li>✅ Braai platters</li><li>✅ Drinks & desserts</li></ul>
+<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Restaurant%20at%20Jemtrax">Book Restaurant</a>
 </div>
-<p id="bMsg" style="text-align:center;font-weight:bold"></p>
+
+<div class="card">
+<h2>💆 Spa</h2>
+<p>Relax, refresh & recharge. Massages, facials & calm spa time.</p>
+<ul class="list"><li>✅ Full body massage</li><li>✅ Facial treatment</li><li>✅ Relaxation session</li></ul>
+<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20Spa%20at%20Jemtrax">Book Spa</a>
 </div>
+
+<div class="card">
+<h2>🏔️ Adventure</h2>
+<p>Hiking, boat cruise & dam views. Perfect for families & groups.</p>
+<ul class="list"><li>✅ Hiking trails</li><li>✅ Boat cruise</li><li>✅ Dam views & photos</li></ul>
+<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Adventure%20at%20Jemtrax">Book Adventure</a>
 </div>
-<div style="background:#C87D55;color:#fff;text-align:center;padding:16px">© 2026 Jemtrax — All Rights Reserved</div>
-<script>
-function pick(v){document.getElementById('bPkg').value=v;window.scrollTo(0,document.body.scrollHeight);}
-function copyAgain(){let t=document.getElementById('copyBook');t.select();navigator.clipboard.writeText(t.value);alert('Copied! Paste in WhatsApp Group');}
-async function sendBooking(){
-let n=document.getElementById('bName').value.trim();let ph=document.getElementById('bPhone').value.trim();let d=document.getElementById('bDate').value||'Not chosen';let pkg=document.getElementById('bPkg').value;let ppl=document.getElementById('bPeople').value||'Not given';let notes=document.getElementById('bNotes').value.trim()||'None';
-if(!n||!ph){alert('Please fill Name and Phone');return;}
-let msg="🌅 NEW BOOKING - JEMTRAX\n\n👤 Name: "+n+"\n📞 Phone: "+ph+"\n📅 Date: "+d+"\n📦 Package: "+pkg+"\n👥 People: "+ppl+"\n📝 Notes: "+notes;
-document.getElementById('bookResult').style.display='block';document.getElementById('copyBook').value=msg;document.getElementById('bMsg').innerText='Opening WhatsApp... Just PASTE + SEND in the group!';
-try{await navigator.clipboard.writeText(msg);}catch(e){}
-fetch("https://formsubmit.co/ajax/antheamathekga@gmail.com",{method:"POST",headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({Customer_Name:n,Phone:ph,Date:d,Package:pkg,People:ppl,Notes:notes,_subject:"New Booking - "+n+" - "+pkg,_template:"table",_autoresponse:"Thank you "+n+"! Jemtrax received your booking for "+pkg+" on "+d+". We will confirm on WhatsApp shortly. Jemtrax"})}).catch(()=>{});
-window.open("https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H","_blank");
-window.scrollTo(0,document.body.scrollHeight);
-}
-</script>
+</section>
+</main>
+<footer><p>© 2026 Jemtrax</p><p>Developer: Matlou Anthea Mathekga | Team: Anthea & Jorison</p></footer>
 </body>
 </html>

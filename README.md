@@ -1,48 +1,21 @@
-# Jemtrax
-Jemtrax - We bring the crowd when it's quiet. Customers book restaurant, spa &amp; adventure in Hartbeespoort. Job seekers apply for seasonal, temp, temp-to-permanent &amp; permanent work. Owner &amp; staff logins are private.
-# 🌅 Jemtrax
+# JEMTRAX
 
 **We Bring The Crowd When It's Quiet**
 
-Jemtrax is a web app for Hartbeespoort that connects:
-- **Customers** → Book Restaurant, Spa & Adventure experiences during quiet hours
-- **Job Seekers** → Apply for Seasonal, Temp, Temp to Permanent & Permanent work
-- **Businesses** → Fill quiet hours, get staff, and grow without paying for empty tables
+Jemtrax is a web app for Hartbeespoort that connects customers, job seekers and businesses.
 
-**Live Site:** https://antheamathekga-blip.github.io/jemtrax/
-**Logo:** `logo.svg` — Terracotta circle, Gold ring, White J
+Customers can book restaurant, spa and adventure experiences during quiet hours.
 
----
+Job seekers can apply for seasonal, temp, temp to permanent and permanent work.
 
-## ✨ What It Does
+Businesses can fill quiet hours, get staff and grow without paying for empty tables.
 
-### For Customers (Diner Login Only)
-- Customer Login — Name + Phone + Any Password
-- Continue as Guest
-- Browse Home Menu, Packages, Specials
-- Book in 1 tap — Booking goes to WhatsApp Group + Email to Jemtrax team
+## Developer
 
-### For Job Seekers
-- Apply for work in 1 minute
-- Job Types: Seasonal, Temp, Temp to Permanent, Permanent
-- Roles: Waiter, Kitchen, Cleaner, Spa, Bar, Driver, Gardener, Reception, Security, General Worker
-- Application goes to WhatsApp Group + Email to Jemtrax team
+**Matlou Anthea Mathekga**
 
-### For Owner & Employee (Hidden, Private)
-- Owner Login: `/owner.html` — Dark + Gold, Owner only
-- Staff Login: `/staff.html` — Blue/Grey, Staff Code + PIN
-- NOT shown on front page
+## Location
 
----
+Schoemansville, Hartbeespoort, North West, South Africa
 
-## 🎨 Colours - 3 Colours Only
-
-| Colour | Code | Used For |
-| :--- | :--- | :--- |
-| White | `#FFFFFF` | Background |
-| Terracotta | `#C87D55` | Top + Bottom / Headings |
-| Gold | `#E6B86A` | All Buttons |
-
----
-
-## 📁 Files
+© 2026 Jemtrax — All Rights Reserved

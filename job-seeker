@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head><title>Jemtrax - Job Seeker</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="style.css">
+<style>.top{text-align:center;padding:22px 12px}.logo{width:56px;height:56px;border-radius:50%;background:#fff;color:#C87D55;line-height:56px;font-size:26px;font-weight:900;margin:auto}.box{max-width:480px;margin:0 auto;padding:12px}.chip{display:inline-block;background:#FDEFE6;color:#C87D55;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700;margin:4px 4px 0 0}</style>
+</head>
+<body>
+<div class="top"><div class="logo">J</div><h1 style="letter-spacing:6px;margin:6px 0 0">JEMTRAX</h1><p style="font-size:12px;letter-spacing:2px">FIND WORK WITH JEMTRAX</p></div>
+<nav><a href="home.html">Home</a><a href="packages.html">Packages</a><a href="job-seeker.html">Job Seeker</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="box">
+<div class="card" style="text-align:center"><h2 style="margin:0">Find Work With Jemtrax</h2><p style="color:#777">We help job seekers find work in Hartbeespoort & surrounding areas. Apply below — it takes 1 minute.</p><span class="chip">Seasonal</span><span class="chip">Temp</span><span class="chip">Temp to Permanent</span><span class="chip">Permanent</span></div>
+<div class="card"><h3 style="margin-top:0">Job Application Form</h3>
+<input id="jsName" placeholder="Full Name *">
+<input id="jsPhone" placeholder="Phone / WhatsApp *">
+<input id="jsEmail" placeholder="Email - optional">
+<input id="jsLocation" placeholder="Where do you live? e.g. Schoemansville">
+<label>What type of work are you looking for? *</label>
+<select id="jsType"><option value="Seasonal">Seasonal - Holiday / Peak Season</option><option value="Temp">Temp - Short Term / Few Weeks</option><option value="Temp to Permanent">Temp to Permanent - Start Temp, Stay if Good</option><option value="Permanent">Permanent - Full Time, Long Term</option></select>
+<label>What work can you do? *</label>
+<select id="jsRole"><option value="Waiter / Waitress">Waiter / Waitress</option><option value="Kitchen / Cook / Chef Assistant">Kitchen / Cook / Chef Assistant</option><option value="Cleaner / Housekeeping">Cleaner / Housekeeping</option><option value="Spa / Massage / Beauty">Spa / Massage / Beauty</option><option value="Bar / Drinks">Bar / Drinks</option><option value="Driver / Transport">Driver / Transport</option><option value="Gardener / Maintenance">Gardener / Maintenance</option><option value="Reception / Admin / Cashier">Reception / Admin / Cashier</option><option value="Security">Security</option><option value="General Worker - Anything">General Worker - Anything</option></select>
+<label>Experience / Skills</label>
+<select id="jsExp"><option value="No experience - Willing to learn">No experience - Willing to learn</option><option value="Less than 1 year">Less than 1 year</option><option value="1 - 3 years">1 - 3 years</option><option value="3+ years">3+ years</option></select>
+<label>When can you start?</label>
+<select id="jsStart"><option value="Immediately">Immediately</option><option value="This Week">This Week</option><option value="Next Week">Next Week</option><option value="Next Month">Next Month</option></select>
+<textarea id="jsNotes" placeholder="Tell us about yourself - e.g. I worked at... I have a CV, driver's licence, etc."></textarea>
+<button onclick="sendJob()">Submit Application</button>
+<div id="jobResult" style="display:none;background:#FFF8E8;border:2px solid #E6B86A;padding:14px;margin-top:14px;border-radius:12px">
+<p style="font-weight:800;color:#C87D55;margin:0">Application ready! If WhatsApp did not open:</p>
+<a href="https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H" target="_blank" style="display:block;background:#E6B86A;color:#3B2F2F;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:800;margin:10px 0">Open WhatsApp Group</a>
+<textarea id="copyJob" readonly style="width:100%;height:150px"></textarea>
+<button onclick="copyJobAgain()">Copy Application Again</button>
+</div>
+<p id="jobMsg" style="text-align:center;font-weight:bold"></p>
+</div>
+</div>
+<div style="background:#C87D55;color:#fff;text-align:center;padding:16px">© 2026 Jemtrax — All Rights Reserved</div>
+<script>
+function copyJobAgain(){let t=document.getElementById('copyJob');t.select();navigator.clipboard.writeText(t.value);alert('Copied! Paste in WhatsApp Group');}
+async function sendJob(){
+let name=document.getElementById('jsName').value.trim();let phone=document.getElementById('jsPhone').value.trim();let email=document.getElementById('jsEmail').value.trim()||'Not provided';let loc=document.getElementById('jsLocation').value.trim()||'Not provided';let type=document.getElementById('jsType').value;let role=document.getElementById('jsRole').value;let exp=document.getElementById('jsExp').value;let start=document.getElementById('jsStart').value;let notes=document.getElementById('jsNotes').value.trim()||'None';
+if(!name||!phone){alert('Please fill Name and Phone');return;}
+let msg="🌅 NEW JOB SEEKER - JEMTRAX\n\n👤 Name: "+name+"\n📞 Phone: "+phone+"\n📧 Email: "+email+"\n📍 Location: "+loc+"\n💼 Job Type: "+type+"\n🛠️ Work: "+role+"\n⭐ Experience: "+exp+"\n📅 Can Start: "+start+"\n📝 About: "+notes;
+document.getElementById('jobResult').style.display='block';document.getElementById('copyJob').value=msg;document.getElementById('jobMsg').innerText='Opening WhatsApp... Just PASTE + SEND in the group!';
+try{await navigator.clipboard.writeText(msg);}catch(e){}
+fetch("https://formsubmit.co/ajax/antheamathekga@gmail.com",{method:"POST",headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({Applicant_Name:name,Phone:phone,Email:email,Location:loc,Job_Type:type,Work_Type:role,Experience:exp,Available_From:start,Notes:notes,_subject:"New Job Seeker - "+name+" - "+type+" - "+role,_template:"table",_autoresponse:"Thank you "+name+"! Jemtrax received your application for "+type+" work ("+role+"). We will contact you on WhatsApp if a job matches. Jemtrax"})}).catch(()=>{});
+window.open("https://chat.whatsapp.com/BhfKRYK8t649wZmoO7nf5H","_blank");
+window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+</body>
+</html>

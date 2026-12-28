@@ -12,7 +12,7 @@
 .grid { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
 .card { background: #fff; border: 1px solid #EDE6DA; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
 
-/* Makes images clearly clickable with a smooth zoom on hover */
+/* Clickable image zoom effect */
 .img-wrap { overflow: hidden; cursor: pointer; position: relative; }
 .card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease; }
 .img-wrap:hover img { transform: scale(1.06); }
@@ -21,16 +21,20 @@
 .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
 .tag { display: inline-block; background: #FFF3D6; color: #9A6B00; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; }
 .card h3 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 19px; color: #7A2E1F; }
-.card p { font-size: 13px; color: #666; margin: 0 0 14px; flex: 1; }
-.price { font-weight: 700; color: #222; font-size: 16px; margin-bottom: 10px; }
+.card p { font-size: 13px; color: #666; margin: 0 0 16px; flex: 1; }
 
-/* Full-screen Lightbox Modal when a picture is clicked */
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+/* Full-screen Lightbox & Booking Form Modal */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
 .modal.open { display: flex; }
-.modal-box { background: #fff; max-width: 520px; width: 100%; border-radius: 18px; overflow: hidden; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.3); position: relative; }
-.modal-box img { width: 100% !important; max-width: 100% !important; height: 300px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; }
+.modal-box { background: #fff; max-width: 480px; width: 100%; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 12px 32px rgba(0,0,0,0.3); position: relative; margin: auto; }
+.modal-box img { width: 100% !important; max-width: 100% !important; height: 210px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; }
 .modal-info { padding: 20px; }
-.close-btn { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,0.65); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 34px; }
+.close-btn { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,0.65); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 34px; text-align: center; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-label { display: block; font-size: 12px; font-weight: 600; color: #5C524B; margin-top: 8px; }
+.modal-info input, .modal-info select { margin: 4px 0 6px; padding: 10px 12px; }
+.confirm-box { background: #FAF6F0; border: 1px solid #D9A441; border-radius: 12px; padding: 14px; margin-top: 12px; text-align: center; display: none; }
 </style>
 </head>
 <body>
@@ -48,76 +52,117 @@
 
 <div class="hero">
   <h1>Quiet-Hour Packages & Specials</h1>
-  <p>Tap any picture to view larger • Book in 1 tap</p>
+  <p>Tap any picture or button to choose your date, time & guests</p>
 </div>
 
 <div class="grid">
   <div class="card">
-    <div class="img-wrap" onclick="openPreview('food.jpeg', '2-Course Quiet-Hour Lunch', 'R180 per person')">
+    <div class="img-wrap" onclick="openBooking('food.jpeg', '2-Course Quiet-Hour Lunch', 'Signature gourmet main and dessert served during relaxing afternoon off-peak hours.')">
       <img src="food.jpeg" alt="Jemtrax Restaurant Dining">
-      <span class="zoom-hint">🔍 View</span>
+      <span class="zoom-hint">🔍 View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">RESTAURANT</span>
       <h3>2-Course Quiet-Hour Lunch</h3>
       <p>Signature gourmet main and dessert served during relaxing afternoon off-peak hours.</p>
-      <div class="price">R180 per person</div>
-      <button onclick="book('2-Course Quiet-Hour Lunch')">Book Table</button>
+      <button onclick="openBooking('food.jpeg', '2-Course Quiet-Hour Lunch', 'Signature gourmet main and dessert served during relaxing afternoon off-peak hours.')">Book Table</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="img-wrap" onclick="openPreview('drinks2.jpeg', 'Sunset Cocktail & Platter', 'R220 for two')">
+    <div class="img-wrap" onclick="openBooking('drinks2.jpeg', 'Sunset Cocktail & Platter', 'Two signature house cocktails paired with a savoury snack board overlooking the dam.')">
       <img src="drinks2.jpeg" alt="Jemtrax Sunset Cocktails">
-      <span class="zoom-hint">🔍 View</span>
+      <span class="zoom-hint">🔍 View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">LOUNGE & DRINKS</span>
       <h3>Sunset Cocktail & Platter</h3>
       <p>Two signature house cocktails paired with a savoury snack board overlooking the dam.</p>
-      <div class="price">R220 for two</div>
-      <button onclick="book('Sunset Cocktail & Platter')">Reserve Lounge</button>
+      <button onclick="openBooking('drinks2.jpeg', 'Sunset Cocktail & Platter', 'Two signature house cocktails paired with a savoury snack board overlooking the dam.')">Reserve Lounge</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="img-wrap" onclick="openPreview('spa1.jpeg', 'Midweek De-Stress Massage', 'R390 per person')">
+    <div class="img-wrap" onclick="openBooking('spa1.jpeg', 'Midweek De-Stress Massage', '60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.')">
       <img src="spa1.jpeg" alt="Jemtrax Couples Massage">
-      <span class="zoom-hint">🔍 View</span>
+      <span class="zoom-hint">🔍 View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">SPA & WELLNESS</span>
       <h3>Midweek De-Stress Massage</h3>
       <p>60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.</p>
-      <div class="price">R390 per person</div>
-      <button onclick="book('Midweek De-Stress Massage')">Book Spa</button>
+      <button onclick="openBooking('spa1.jpeg', 'Midweek De-Stress Massage', '60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.')">Book Spa</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="img-wrap" onclick="openPreview('spa2.jpeg', 'Half-Day Tranquility Escape', 'R550 per person')">
+    <div class="img-wrap" onclick="openBooking('spa2.jpeg', 'Half-Day Tranquility Escape', 'Back-and-neck massage, express facial, and access to our quiet relaxation lounge.')">
       <img src="spa2.jpeg" alt="Jemtrax Luxury Spa Retreat">
-      <span class="zoom-hint">🔍 View</span>
+      <span class="zoom-hint">🔍 View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">SPA & RETREAT</span>
       <h3>Half-Day Tranquility Escape</h3>
       <p>Back-and-neck massage, express facial, and access to our quiet relaxation lounge.</p>
-      <div class="price">R550 per person</div>
-      <button onclick="book('Half-Day Tranquility Escape')">Book Retreat</button>
+      <button onclick="openBooking('spa2.jpeg', 'Half-Day Tranquility Escape', 'Back-and-neck massage, express facial, and access to our quiet relaxation lounge.')">Book Retreat</button>
     </div>
   </div>
 </div>
 
-<!-- Lightbox Modal -->
+<!-- Lightbox & Custom Booking Form Modal -->
 <div id="imgModal" class="modal" onclick="closePreview(event)">
   <div class="modal-box">
-    <button class="close-btn" onclick="document.getElementById('imgModal').classList.remove('open')">✕</button>
+    <button class="close-btn" onclick="closeModal()">✕</button>
     <img id="modalImg" src="" alt="Package Preview">
     <div class="modal-info">
-      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#7A2E1F;margin:0 0 6px"></h3>
-      <p id="modalPrice" style="font-weight:700;color:#C87D55;margin:0 0 14px"></p>
-      <button id="modalBookBtn">Book Now</button>
+      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#7A2E1F;margin:0 0 4px"></h3>
+      <p id="modalDesc" style="font-size:13px;color:#666;margin:0 0 12px"></p>
+
+      <div id="bookingForm">
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="bDate">Preferred Date *</label>
+            <input type="date" id="bDate">
+          </div>
+          <div>
+            <label class="field-label" for="bTime">Quiet-Hour Time *</label>
+            <select id="bTime">
+              <option value="10:00">10:00 (Morning Quiet)</option>
+              <option value="11:30">11:30 (Early Lunch)</option>
+              <option value="14:30">14:30 (Afternoon Calm)</option>
+              <option value="16:00">16:00 (Pre-Sunset)</option>
+              <option value="17:30">17:30 (Sunset Session)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="bGuests">Number of Guests *</label>
+            <select id="bGuests">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="5+ Guests">5+ Guests (Group)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="bName">Your Name *</label>
+            <input type="text" id="bName" placeholder="Full Name">
+          </div>
+        </div>
+
+        <label class="field-label" for="bPhone">Phone / WhatsApp *</label>
+        <input type="tel" id="bPhone" placeholder="e.g. 076 123 4567">
+
+        <button onclick="submitBooking()">Confirm Booking</button>
+      </div>
+
+      <div id="confirmBox" class="confirm-box">
+        <p id="confirmText" style="margin:0 0 10px;font-size:14px;color:#2B2420"></p>
+        <button onclick="closeModal()" style="background:#7A2E1F">Done</button>
+      </div>
     </div>
   </div>
 </div>
@@ -128,26 +173,27 @@
 </footer>
 
 <script>
-function book(pkg) {
-  alert('Booking request received for: ' + pkg + '! Our Schoemansville team will confirm shortly.');
-}
+let activePackage = '';
 
-function openPreview(src, title, price) {
+function openBooking(src, title, desc) {
+  activePackage = title;
   document.getElementById('modalImg').src = src;
   document.getElementById('modalTitle').innerText = title;
-  document.getElementById('modalPrice').innerText = price;
-  document.getElementById('modalBookBtn').onclick = function() {
-    document.getElementById('imgModal').classList.remove('open');
-    book(title);
-  };
-  document.getElementById('imgModal').classList.add('open');
-}
+  document.getElementById('modalDesc').innerText = desc;
 
-function closePreview(e) {
-  if (e.target.id === 'imgModal') {
-    document.getElementById('imgModal').classList.remove('open');
-  }
-}
-</script>
-</body>
-</html>
+  // Reset form & confirmation view
+  document.getElementById('bookingForm').style.display = 'block';
+  document.getElementById('confirmBox').style.display = 'none';
+
+  // Prevent picking past dates & default to today
+  const today = new Date().toISOString().split('T')[0];
+  const dateInput = document.getElementById('bDate');
+  dateInput.min = today;
+  if (!dateInput.value) dateInput.value = today;
+
+  // Autofill Name & Phone if user logged in on index.html
+  try {
+    const savedUser = JSON.parse(localStorage.getItem('jemtrax_current'));
+    if (savedUser) {
+      if (savedUser.name && savedUser.name !== 'Guest') {
+        document.getElementById('bName').value = savedUser.name;

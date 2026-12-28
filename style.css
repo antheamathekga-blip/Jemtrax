@@ -8,26 +8,20 @@ body {
   margin: 0;
   font-family: 'Inter', sans-serif;
   background: #FFFFFF;
-  color: #2E0F45;
+  color: #3B135C;
   line-height: 1.5;
   position: relative;
   min-height: 100vh;
 }
 
-/* Keep all page sections cleanly layered */
-header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
-  position: relative;
-  z-index: 2;
-}
-
-/* White Top Navigation with Gold Border */
+/* White Top Navigation with Bright Metallic Gold Border */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 24px;
+  padding: 12px 24px;
   background: #FFFFFF;
-  border-bottom: 2px solid #D4AF37;
+  border-bottom: 2px solid #F5C518;
   flex-wrap: wrap;
   gap: 12px;
   position: sticky;
@@ -40,63 +34,69 @@ header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #4A1C6B;
+  color: #3B135C;
   font-weight: 700;
   letter-spacing: 3px;
   font-size: 16px;
 }
 
-/* Circle crest logo on every page with Gold rim */
+/* Full Crest Shape (Not Round) so the entire emblem shows clearly */
 .logo,
 .brand .logo,
 .brand img.logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid #D4AF37;
-  background-color: #FFFFFF;
+  width: 68px;
+  height: 46px;
+  border-radius: 8px;
+  border: 1.5px solid #F5C518;
+  background-color: #3B135C;
   background-image: url("jemtrax-crest.png");
-  background-size: cover;
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
-  object-fit: cover;
+  object-fit: contain;
   font-size: 0 !important;
   color: transparent !important;
   display: inline-block;
   flex-shrink: 0;
 }
 
-/* Larger circle logo on the login page */
+/* Large Crest on Login Page (Full Emblem Shape) */
 .top .logo,
 .login-logo {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 10px;
+  width: 190px;
+  height: 130px;
+  border-radius: 14px;
+  margin: 0 auto 12px;
   display: block;
-  border: 2.5px solid #D4AF37;
-  background: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(74, 28, 107, 0.15);
+  border: 2px solid #F5C518;
+  background: #3B135C;
+  object-fit: contain;
+  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.18);
 }
 
 nav {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 101;
 }
 
 nav a {
   text-decoration: none;
-  color: #4A1C6B;
-  font-weight: 500;
+  color: #3B135C;
+  font-weight: 600;
   font-size: 14px;
+  padding: 6px 8px;
+  cursor: pointer;
   transition: 0.2s;
 }
 
 nav a:hover,
 nav a.active {
-  color: #B8860B;
-  font-weight: 700;
-  border-bottom: 2px solid #D4AF37;
-  padding-bottom: 2px;
+  color: #3B135C;
+  background: #F5C518;
+  border-radius: 8px;
 }
 
 /* Professional Photo Sizing */
@@ -108,8 +108,8 @@ img:not(.logo):not(.login-logo) {
   object-fit: cover;
   margin: 16px auto;
   border-radius: 14px;
-  border: 1.5px solid #D4AF37;
-  box-shadow: 0 6px 18px rgba(74, 28, 107, 0.10);
+  border: 2px solid #F5C518;
+  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.12);
 }
 
 .card img {
@@ -121,11 +121,11 @@ img:not(.logo):not(.login-logo) {
   box-shadow: none;
 }
 
-/* White Cards with Gold Accents */
+/* White Cards with Bright Gold Borders */
 .pro-btn, .card, .container, .box {
   background: #FFFFFF;
-  border: 1px solid #D4AF37;
-  box-shadow: 0 4px 16px rgba(74, 28, 107, 0.08);
+  border: 1.5px solid #F5C518;
+  box-shadow: 0 4px 16px rgba(59, 19, 92, 0.08);
 }
 
 /* Form Inputs & Royal Purple Buttons */
@@ -133,45 +133,45 @@ input, select, textarea {
   width: 100%;
   padding: 12px 14px;
   margin: 8px 0;
-  border: 1.5px solid #4A1C6B;
+  border: 1.5px solid #3B135C;
   border-radius: 10px;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   background: #FFFFFF;
-  color: #2E0F45;
+  color: #3B135C;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: #D4AF37;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  border-color: #F5C518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.3);
 }
 
 button, .btn-primary {
   width: 100%;
   padding: 13px;
   margin-top: 8px;
-  background: #4A1C6B;
+  background: #3B135C;
   color: #FFFFFF;
-  border: 1.5px solid #D4AF37;
+  border: 2px solid #F5C518;
   border-radius: 10px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   cursor: pointer;
   transition: 0.2s;
 }
 
 button:hover, .btn-primary:hover {
-  background: #D4AF37;
-  color: #2E0F45;
-  border-color: #4A1C6B;
+  background: #F5C518;
+  color: #3B135C;
+  border-color: #3B135C;
 }
 
-/* Royal Purple & Gold Footer */
+/* Royal Purple & Bright Gold Footer */
 footer {
-  background: #4A1C6B;
+  background: #3B135C;
   color: #FFFFFF;
-  border-top: 3px solid #D4AF37;
+  border-top: 3px solid #F5C518;
   text-align: center;
   padding: 20px 16px;
   margin-top: 48px;

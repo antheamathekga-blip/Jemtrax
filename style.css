@@ -12,38 +12,40 @@ body {
   min-height: 100vh;
 }
 
-/* Huge faint watermark in the middle of EVERY page */
+/* HUGE faint watermark dead-center on EVERY page */
 body::before {
   content: "";
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 560px;
-  height: 560px;
-  max-width: 88vw;
-  max-height: 88vw;
+  width: 82vmin;
+  height: 82vmin;
+  min-width: 480px;
+  min-height: 480px;
+  max-width: 820px;
+  max-height: 820px;
   background-image: url("jemtrax-crest.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.08; /* Soft, faint watermark */
+  opacity: 0.11; /* Clearly visible yet soft behind text */
   pointer-events: none;
   z-index: 0;
 }
 
-/* Keeps all page content, cards, and headers cleanly above the watermark */
-header, .hero, .menu, .grid, .container, .box, .top, footer {
+/* Keep all page sections above the watermark */
+header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
   position: relative;
   z-index: 2;
 }
 
-/* Clean Top Navigation (No watermark inside the bar) */
+/* Clean White Top Navigation (No watermark inside the bar) */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 22px;
+  padding: 14px 24px;
   background: #FFFFFF;
   border-bottom: 1px solid #EDE6DA;
   flex-wrap: wrap;
@@ -51,6 +53,12 @@ header, .hero, .menu, .grid, .container, .box, .top, footer {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+/* Remove any leftover watermark from the top bar */
+.topbar::before {
+  display: none !important;
+  content: none !important;
 }
 
 .brand {
@@ -64,7 +72,7 @@ header, .hero, .menu, .grid, .container, .box, .top, footer {
   font-size: 16px;
 }
 
-/* Corner circle logo on every page */
+/* Corner circle crest logo on every page */
 .brand .logo,
 .brand img.logo {
   width: 44px;
@@ -84,7 +92,7 @@ header, .hero, .menu, .grid, .container, .box, .top, footer {
 
 nav {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -102,7 +110,30 @@ nav a.active {
   font-weight: 700;
 }
 
-/* Slightly translucent white cards so the huge watermark shows softly behind them */
+/* PROFESSIONAL PHOTO SIZING: Stops food/drinks/spa images from taking over the screen */
+img:not(.logo):not(.login-logo) {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 240px;
+  object-fit: cover;
+  margin: 16px auto;
+  border-radius: 14px;
+  border: 1px solid #EDE6DA;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Inside grid cards, make images fit the card edge-to-edge cleanly */
+.card img {
+  max-width: 100%;
+  height: 200px;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* Slightly translucent cards so the giant watermark peeks through softly */
 .pro-btn, .card, .container, .box {
   background: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: blur(3px);

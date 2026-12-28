@@ -1,61 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Packages - Jemtrax</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages &amp; Specials | Jemtrax Hartbeespoort</title>
+  <link rel="icon" type="image/png" href="jemtrax-crest.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #EDE6DA}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#7A2E1F;font-weight:800;letter-spacing:1px}
-.logo{width:36px;height:36px;border-radius:50%;background:#7A2E1F;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
-.topbar nav a{margin-left:12px;text-decoration:none;color:#333;font-size:14px;font-weight:600}
-.topbar nav a.active{color:#7A2E1F}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-.packages-2x2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:650px){.packages-2x2{grid-template-columns:1fr}}
-.pkg-card{background:#fff;border:1px solid #EDE6DA;border-radius:18px;padding:22px;text-align:center}
-.pkg-card h2{font-family:'Playfair Display',serif;color:#7A2E1F}
-</style>
+    .dual-wa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 460px) {
+      .dual-wa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
-<a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
-<nav><a href="home.html">Home</a><a href="packages.html" class="active">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
-</header>
 
-<main class="page">
-<h1 style="text-align:center">Our Packages</h1>
-<p class="muted" style="text-align:center">Choose your experience. Prices coming soon.</p>
+  <header class="topbar">
+    <a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="packages.html" class="active">Packages</a>
+      <a href="job-seeker.html">Job Seeker</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
-<section class="packages-2x2">
-<div class="pkg-card">
-<h2> Restaurant</h2>
-<p>Fresh home-style meals, braai & family platters with Hartbeespoort views.</p>
-<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Restaurant">Book Restaurant</a>
-</div>
+  <main class="page">
+    <div style="text-align:center; padding: 12px 16px 8px;">
+      <span class="badge-warm">Off-Peak &amp; Golden Hour Specials</span>
+      <h1 style="margin-bottom:6px;">Our Packages</h1>
+      <p class="muted">Quiet hours = Best prices. Choose your experience in Hartbeespoort.</p>
+    </div>
 
-<div class="pkg-card">
-<h2> Spa</h2>
-<p>Massages, facials & calm relaxation. Refresh your body & mind.</p>
-<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20Spa">Book Spa</a>
-</div>
+    <section class="packages-2x2">
+      <!-- Restaurant -->
+      <div class="pkg-card">
+        <img src="dinner.jpeg" alt="Jemtrax Restaurant Dining">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">Quiet Hour Special</span>
+            <h2>Restaurant</h2>
+            <p class="muted">Fresh home-style meals, braai &amp; family platters with Hartbeespoort views.</p>
+          </div>
+          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Restaurant')">Book Restaurant</button>
+        </div>
+      </div>
 
-<div class="pkg-card">
-<h2> Adventure</h2>
-<p>Hiking, boat cruise & dam views. Perfect for families & groups.</p>
-<a class="btn" href="https://wa.me/27762489604?text=Hi%20Jorison!%20I%20want%20to%20book%20Adventure">Book Adventure</a>
-</div>
+      <!-- Spa -->
+      <div class="pkg-card">
+        <img src="spa1.jpeg" alt="Jemtrax Spa & Wellness">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">Quiet Hour Special</span>
+            <h2>Spa &amp; Wellness</h2>
+            <p class="muted">Massages, facials &amp; calm relaxation to refresh your body and mind.</p>
+          </div>
+          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Spa & Wellness')">Book Spa</button>
+        </div>
+      </div>
 
-<div class="pkg-card">
-<h2> Events</h2>
-<p>Birthdays, family days & celebrations. We plan it, you enjoy it.</p>
-<a class="btn" href="https://wa.me/27705763007?text=Hi%20Anthea!%20I%20want%20to%20book%20an%20Event">Book Event</a>
-</div>
-</section>
-</main>
-<footer><p>© 2026 Jemtrax</p><p>Collaborator:Jorison Risima Maluleke Developer: MA Mathekga Linkedin@ Matlou Anthea Mathekga| Team: Anthea & Jorison</p></footer>
+      <!-- Adventure -->
+      <div class="pkg-card">
+        <img src="cableway1.jpeg" alt="Hartbeespoort Cableway Adventure">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">Group &amp; Family Friendly</span>
+            <h2>Adventure</h2>
+            <p class="muted">Hiking, boat cruises &amp; scenic dam views. Perfect for families &amp; groups.</p>
+          </div>
+          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Adventure')">Book Adventure</button>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div class="pkg-card">
+        <img src="food.jpeg" alt="Jemtrax Private Events">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">Custom Packages</span>
+            <h2>Private Events</h2>
+            <p class="muted">Birthdays, family days &amp; celebrations. We plan it, you enjoy it.</p>
+          </div>
+          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Private Event')">Book Event</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dual Booking Modal (On-Page FormSubmit + Anthea or Jorison WhatsApp) -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBooking()" aria-label="Close modal">&times;</button>
+      <span class="badge-warm">1-Tap Reservation</span>
+      <h2 id="modalTitle" style="margin-bottom:4px;">Book Experience</h2>
+      <p class="muted" style="margin-top:0; margin-bottom:14px;">Confirm via email or message Anthea or Jorison directly on WhatsApp.</p>
+
+      <form id="bookingForm" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="New Jemtrax Booking Request">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" id="pkgInput" name="Package">
+
+        <div class="form-group">
+          <label for="bName">Full Name *</label>
+          <input id="bName" name="Name" type="text" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bPhone">Phone / WhatsApp Number *</label>
+          <input id="bPhone" name="Phone" type="tel" placeholder="e.g. 076 123 4567" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bDate">Preferred Date *</label>
+          <input id="bDate" name="Date" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bGuests">Number of Guests *</label>
+          <input id="bGuests" name="Guests" type="number" min="1" value="2" required>
+        </div>
+
+        <button type="submit" class="btn btn-full" style="margin-top:6px;">Confirm via Email</button>
+
+        <p class="muted" style="text-align:center; margin:12px 0 2px; font-size:12px;">Or send booking directly on WhatsApp:</p>
+        <div class="dual-wa-grid">
+          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27762489604', 'Anthea')">WhatsApp Anthea</button>
+          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27705763007', 'Jorison')">WhatsApp Jorison</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="whatsapp-float" href="https://wa.me." target="_blank">
+    WhatsApp Us
+  </a>
+
+  <footer>
+    <p>&copy; 2026 Jemtrax - All Rights Reserved</p>
+    <p>Developer: Matlou Anthea Mathekga | Team: Anthea &amp; Jorison</p>
+  </footer>
+
+  <script>
+    let selectedPkg = "";
+
+    function openBooking(pkgName) {
+      selectedPkg = pkgName;
+      document.getElementById("modalTitle").innerText = "Book " + pkgName;
+      document.getElementById("pkgInput").value = pkgName;
+      document.getElementById("bookingModal").style.display = "flex";
+    }
+
+    function closeBooking() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("bookingModal");
+      if (event.target === modal) {
+        closeBooking();
+      }
+    };
+
+    function bookViaWhatsApp(number, recipientName) {
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const date = document.getElementById("bDate").value || "Flexible date";
+      const guests = document.getElementById("bGuests").value || "2";
+
+      if (!name || !phone) {
+        alert("Please enter your Name and Phone number first.");
+        return;
+      }
+
+      const msg = `Hi ${recipientName}! I'd like to make a Jemtrax booking:\n\n*Package:* ${selectedPkg}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Guests:* ${guests}`;
+      window.open(`https://wa.me{number}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+
 </body>
 </html>

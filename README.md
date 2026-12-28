@@ -14,6 +14,10 @@ Businesses can fill quiet hours, get staff and grow without paying for empty tab
 
 **Matlou Anthea Mathekga**
 
+## Collaborator
+
+**Risima Jorisson Maluleke**
+
 ## Location
 
 Schoemansville, Hartbeespoort, North West, South Africa

@@ -7,33 +7,32 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .hero { text-align: center; padding: 28px 16px 10px; }
-.hero h1 { font-family: 'Playfair Display', serif; color: #4A1C6B; font-size: 28px; margin: 0 0 6px; }
-.hero p { color: #B8860B; font-weight: 600; font-size: 14px; margin: 0; }
+.hero h1 { font-family: 'Playfair Display', serif; color: #3B135C; font-size: 28px; margin: 0 0 6px; }
+.hero p { color: #3B135C; font-weight: 600; font-size: 14px; margin: 0; }
 .grid { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-.card { background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.card { background: #FFFFFF; border: 1.5px solid #F5C518; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 
-.img-wrap { overflow: hidden; cursor: pointer; position: relative; border-bottom: 1.5px solid #D4AF37; }
+.img-wrap { overflow: hidden; cursor: pointer; position: relative; border-bottom: 2px solid #F5C518; }
 .card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease; }
 .img-wrap:hover img { transform: scale(1.06); }
-.zoom-hint { position: absolute; bottom: 8px; right: 8px; background: #4A1C6B; color: #FFFFFF; border: 1px solid #D4AF37; font-size: 11px; padding: 4px 10px; border-radius: 8px; pointer-events: none; }
+.zoom-hint { position: absolute; bottom: 8px; right: 8px; background: #3B135C; color: #F5C518; border: 1px solid #F5C518; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; pointer-events: none; }
 
 .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-.tag { display: inline-block; background: #4A1C6B; color: #D4AF37; border: 1px solid #D4AF37; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; }
-.card h3 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 19px; color: #4A1C6B; }
-.card p { font-size: 13px; color: #2E0F45; margin: 0 0 16px; flex: 1; }
+.tag { display: inline-block; background: #3B135C; color: #F5C518; border: 1px solid #F5C518; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; }
+.card h3 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 19px; color: #3B135C; }
+.card p { font-size: 13px; color: #3B135C; margin: 0 0 16px; flex: 1; }
 
-/* Full-screen Lightbox & Booking Form Modal */
-.modal { display: none; position: fixed; inset: 0; background: rgba(46, 15, 69, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.modal { display: none; position: fixed; inset: 0; background: rgba(59, 19, 92, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
 .modal.open { display: flex; }
-.modal-box { background: #FFFFFF; border: 2px solid #D4AF37; max-width: 480px; width: 100%; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 12px 32px rgba(0,0,0,0.35); position: relative; margin: auto; }
-.modal-box img { width: 100% !important; max-width: 100% !important; height: 210px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; border-bottom: 2px solid #D4AF37 !important; }
+.modal-box { background: #FFFFFF; border: 2px solid #F5C518; max-width: 480px; width: 100%; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 12px 32px rgba(0,0,0,0.35); position: relative; margin: auto; }
+.modal-box img { width: 100% !important; max-width: 100% !important; height: 210px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; border-bottom: 2px solid #F5C518 !important; }
 .modal-info { padding: 20px; }
-.close-btn { position: absolute; top: 10px; right: 12px; background: #4A1C6B; color: #D4AF37; border: 1.5px solid #D4AF37; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 30px; text-align: center; }
+.close-btn { position: absolute; top: 10px; right: 12px; background: #3B135C; color: #F5C518; border: 1.5px solid #F5C518; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 30px; text-align: center; }
 
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.field-label { display: block; font-size: 12px; font-weight: 600; color: #4A1C6B; margin-top: 8px; }
+.field-label { display: block; font-size: 12px; font-weight: 600; color: #3B135C; margin-top: 8px; }
 .modal-info input, .modal-info select { margin: 4px 0 6px; padding: 10px 12px; }
-.confirm-box { background: #FFFFFF; border: 2px solid #D4AF37; border-radius: 12px; padding: 14px; margin-top: 12px; text-align: center; display: none; }
+.confirm-box { background: #FFFFFF; border: 2px solid #F5C518; border-radius: 12px; padding: 14px; margin-top: 12px; text-align: center; display: none; }
 </style>
 </head>
 <body>
@@ -58,7 +57,7 @@
   <div class="card">
     <div class="img-wrap" onclick="openBooking('food.jpeg', '2-Course Signature Lunch', 'Signature gourmet main and dessert served in a relaxing setting.')">
       <img src="food.jpeg" alt="Jemtrax Restaurant Dining">
-      <span class="zoom-hint">🔍 View & Book</span>
+      <span class="zoom-hint">View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">RESTAURANT</span>
@@ -71,7 +70,7 @@
   <div class="card">
     <div class="img-wrap" onclick="openBooking('drinks2.jpeg', 'Sunset Cocktail & Platter', 'Two signature house cocktails paired with a savoury snack board overlooking the dam.')">
       <img src="drinks2.jpeg" alt="Jemtrax Sunset Cocktails">
-      <span class="zoom-hint">🔍 View & Book</span>
+      <span class="zoom-hint">View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">LOUNGE & DRINKS</span>
@@ -84,7 +83,7 @@
   <div class="card">
     <div class="img-wrap" onclick="openBooking('spa1.jpeg', 'De-Stress Full Body Massage', '60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.')">
       <img src="spa1.jpeg" alt="Jemtrax Couples Massage">
-      <span class="zoom-hint">🔍 View & Book</span>
+      <span class="zoom-hint">View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">SPA & WELLNESS</span>
@@ -97,7 +96,7 @@
   <div class="card">
     <div class="img-wrap" onclick="openBooking('spa2.jpeg', 'Half-Day Tranquility Escape', 'Back-and-neck massage, express facial, and access to our private relaxation lounge.')">
       <img src="spa2.jpeg" alt="Jemtrax Luxury Spa Retreat">
-      <span class="zoom-hint">🔍 View & Book</span>
+      <span class="zoom-hint">View & Book</span>
     </div>
     <div class="card-body">
       <span class="tag">SPA & RETREAT</span>
@@ -108,14 +107,13 @@
   </div>
 </div>
 
-<!-- Lightbox & Custom Booking Form Modal -->
 <div id="imgModal" class="modal" onclick="closePreview(event)">
   <div class="modal-box">
-    <button class="close-btn" onclick="closeModal()">✕</button>
+    <button class="close-btn" onclick="closeModal()">X</button>
     <img id="modalImg" src="" alt="Package Preview">
     <div class="modal-info">
-      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#4A1C6B;margin:0 0 4px"></h3>
-      <p id="modalDesc" style="font-size:13px;color:#2E0F45;margin:0 0 12px"></p>
+      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#3B135C;margin:0 0 4px"></h3>
+      <p id="modalDesc" style="font-size:13px;color:#3B135C;margin:0 0 12px"></p>
 
       <div id="bookingForm">
         <div class="form-row">
@@ -159,7 +157,7 @@
       </div>
 
       <div id="confirmBox" class="confirm-box">
-        <p id="confirmText" style="margin:0 0 10px;font-size:14px;color:#2E0F45"></p>
+        <p id="confirmText" style="margin:0 0 10px;font-size:14px;color:#3B135C"></p>
         <button onclick="closeModal()">Done</button>
       </div>
     </div>
@@ -179,7 +177,6 @@ function openBooking(src, title, desc) {
   document.getElementById('modalImg').src = src;
   document.getElementById('modalTitle').innerText = title;
   document.getElementById('modalDesc').innerText = desc;
-
   document.getElementById('bookingForm').style.display = 'block';
   document.getElementById('confirmBox').style.display = 'none';
 
@@ -194,3 +191,9 @@ function openBooking(src, title, desc) {
       if (savedUser.name && savedUser.name !== 'Guest') {
         document.getElementById('bName').value = savedUser.name;
       }
+      if (savedUser.phone) {
+        document.getElementById('bPhone').value = savedUser.phone;
+      }
+    }
+  } catch (e) {}
+

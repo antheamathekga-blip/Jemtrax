@@ -6,17 +6,98 @@
 <title>Join The Jemtrax Squad - Jemtrax</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.hero { text-align: center; padding: 28px 16px 8px; }
-.hero h1 { font-family: 'Playfair Display', serif; color: #7A2E1F; font-size: 28px; margin: 0 0 6px; }
-.hero p { color: #6B5B4F; font-size: 14px; max-width: 520px; margin: 0 auto; }
-.container { max-width: 520px; margin: 20px auto; padding: 24px; background: #fff; border-radius: 16px; border: 1px solid #EDE6DA; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-.field-label { display: block; font-size: 13px; font-weight: 600; color: #5C524B; margin-top: 10px; }
+.hero {
+  text-align: center;
+  padding: 28px 16px 8px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  color: #4A1C6B;
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+.hero p {
+  color: #2E0F45;
+  font-size: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 540px;
+  margin: 20px auto;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1.5px solid #D4AF37;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(74, 28, 107, 0.08);
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4A1C6B;
+  margin-top: 12px;
+}
+
+.file-box {
+  border: 1.5px dashed #D4AF37;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 6px;
+}
+
+.file-box input[type="file"] {
+  border: none;
+  padding: 4px 0;
+  margin: 0;
+  font-size: 13px;
+  color: #4A1C6B;
+}
+
+.file-hint {
+  font-size: 11px;
+  color: #4A1C6B;
+  margin: 4px 0 0;
+}
+
+.btn-whatsapp {
+  background: #FFFFFF;
+  color: #4A1C6B;
+  border: 2px solid #D4AF37;
+  margin-top: 10px;
+}
+
+.btn-whatsapp:hover {
+  background: #D4AF37;
+  color: #2E0F45;
+  border-color: #4A1C6B;
+}
+
+.status-box {
+  display: none;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1.5px solid #D4AF37;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #2E0F45;
+  font-size: 14px;
+  text-align: center;
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <a href="home.html" class="brand"><img src="jemtrax-crest.png" alt="Jemtrax Logo" class="logo"><span>JEMTRAX</span></a>
+  <a href="home.html" class="brand">
+    <img src="jemtrax-crest.png" alt="Jemtrax Logo" class="logo">
+    <span>JEMTRAX</span>
+  </a>
   <nav>
     <a href="home.html">Home</a>
     <a href="packages.html">Packages</a>
@@ -28,11 +109,11 @@
 
 <div class="hero">
   <h1>Join The Jemtrax Squad</h1>
-  <p>Upload your CV and documents via email, or send your details directly to Anthea or Jorison on WhatsApp.</p>
+  <p>Attach your CV and supporting documents below, or send your application details directly to Anthea or Jorison.</p>
 </div>
 
 <div class="container">
-  <h2 style="margin-top:0;color:#7A2E1F;font-size:20px">Job Application Form</h2>
+  <h2 style="margin-top:0;color:#4A1C6B;font-size:20px;border-bottom:1.5px solid #D4AF37;padding-bottom:8px">Job Application Form</h2>
 
   <label class="field-label" for="jName">Full Name *</label>
   <input id="jName" type="text" placeholder="Enter your full name">
@@ -41,7 +122,7 @@
   <input id="jPhone" type="tel" placeholder="Enter your phone or WhatsApp number">
 
   <label class="field-label" for="jEmail">Email Address (Optional)</label>
-  <input id="jEmail" type="email" placeholder="you@example.com">
+  <input id="jEmail" type="email" placeholder="Enter your email address">
 
   <label class="field-label" for="jType">Employment Type *</label>
   <select id="jType">
@@ -54,18 +135,32 @@
 
   <label class="field-label" for="jRole">Preferred Department *</label>
   <select id="jRole">
-    <option value="">Preferred Department</option>
+    <option value="">Select Preferred Department</option>
     <option>Restaurant & Kitchen</option>
     <option>Spa & Wellness</option>
     <option>Adventure & Tours</option>
     <option>Front Desk & Admin</option>
   </select>
 
+  <label class="field-label" for="jCv">Upload CV (PDF or Word) *</label>
+  <div class="file-box">
+    <input id="jCv" type="file" accept=".pdf,.doc,.docx">
+    <p class="file-hint">Accepted formats: PDF, DOC, DOCX</p>
+  </div>
+
+  <label class="field-label" for="jDocs">Supporting Documents (ID, Certificates, Qualification)</label>
+  <div class="file-box">
+    <input id="jDocs" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" multiple>
+    <p class="file-hint">You can select multiple files (PDF, Word, JPG, PNG)</p>
+  </div>
+
   <label class="field-label" for="jExp">Experience & Skills</label>
-  <textarea id="jExp" rows="3" placeholder="Briefly describe your experience..."></textarea>
+  <textarea id="jExp" rows="3" placeholder="Briefly describe your experience and skills..."></textarea>
 
   <button onclick="applyJob()">Submit Application</button>
-  <p id="jMsg" style="font-weight:700;color:#7A2E1F;text-align:center"></p>
+  <button type="button" class="btn-whatsapp" onclick="sendViaEmail()">Email CV & Documents to Jemtrax</button>
+
+  <div id="jMsg" class="status-box"></div>
 </div>
 
 <footer>
@@ -75,16 +170,77 @@
 
 <script>
 function applyJob() {
-  let name = document.getElementById('jName').value.trim();
-  let phone = document.getElementById('jPhone').value.trim();
-  let type = document.getElementById('jType').value;
-  let role = document.getElementById('jRole').value;
+  const name = document.getElementById('jName').value.trim();
+  const phone = document.getElementById('jPhone').value.trim();
+  const email = document.getElementById('jEmail').value.trim();
+  const type = document.getElementById('jType').value;
+  const role = document.getElementById('jRole').value;
+  const cvFile = document.getElementById('jCv').files[0];
+  const supportFiles = document.getElementById('jDocs').files;
+  const exp = document.getElementById('jExp').value.trim();
+
   if (!name || !phone || !type || !role) {
-    alert('Please fill in your full name, phone number, employment type, and department.');
+    alert('Please fill in your full name, phone number, employment type, and preferred department.');
     return;
   }
-  document.getElementById('jMsg').innerText = 'Thank you, ' + name + '! Your ' + type + ' application for ' + role + ' has been received.';
+
+  if (!cvFile) {
+    alert('Please attach your CV before submitting.');
+    return;
+  }
+
+  const supportNames = Array.from(supportFiles).map(f => f.name);
+
+  // Save application summary to localStorage
+  const application = {
+    name,
+    phone,
+    email,
+    type,
+    role,
+    cvName: cvFile.name,
+    supportingDocs: supportNames,
+    experience: exp,
+    submittedAt: new Date().toLocaleString()
+  };
+
+  const savedApps = JSON.parse(localStorage.getItem('jemtrax_applications') || '[]');
+  savedApps.push(application);
+  localStorage.setItem('jemtrax_applications', JSON.stringify(savedApps));
+
+  const msgBox = document.getElementById('jMsg');
+  msgBox.style.display = 'block';
+  msgBox.innerHTML =
+    '<strong style="color:#4A1C6B">Application Received!</strong><br>' +
+    'Thank you, <strong>' + name + '</strong>.<br>' +
+    'Role: <strong>' + role + '</strong> (' + type + ')<br>' +
+    'CV Attached: <strong>' + cvFile.name + '</strong>' +
+    (supportNames.length ? '<br>Supporting Files: <strong>' + supportNames.length + ' attached</strong>' : '');
+}
+
+function sendViaEmail() {
+  const name = document.getElementById('jName').value.trim() || 'Applicant';
+  const phone = document.getElementById('jPhone').value.trim() || 'Not provided';
+  const type = document.getElementById('jType').value || 'Not selected';
+  const role = document.getElementById('jRole').value || 'Not selected';
+  const exp = document.getElementById('jExp').value.trim() || 'See attached CV';
+
+  const subject = encodeURIComponent('Jemtrax Squad Application - ' + name + ' (' + role + ')');
+  const body = encodeURIComponent(
+    'Hello Anthea & Jorison,\n\n' +
+    'I would like to apply to join The Jemtrax Squad.\n\n' +
+    'Full Name: ' + name + '\n' +
+    'Phone / WhatsApp: ' + phone + '\n' +
+    'Employment Type: ' + type + '\n' +
+    'Department: ' + role + '\n' +
+    'Experience: ' + exp + '\n\n' +
+    '(Please find my CV and supporting documents attached to this email.)'
+  );
+
+  window.location.href = 'mailto:bookings@jemtrax.co.za?subject=' + subject + '&body=' + body;
 }
 </script>
 </body>
 </html>
+
+

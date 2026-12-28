@@ -8,9 +8,37 @@ body {
   background: #FAF6F0;
   color: #2B2420;
   line-height: 1.5;
+  position: relative;
+  min-height: 100vh;
 }
 
-/* Shared Top Navigation with Subtle Crest Watermark */
+/* Huge faint watermark in the middle of EVERY page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  height: 560px;
+  max-width: 88vw;
+  max-height: 88vw;
+  background-image: url("jemtrax-crest.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.08; /* Soft, faint watermark */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keeps all page content, cards, and headers cleanly above the watermark */
+header, .hero, .menu, .grid, .container, .box, .top, footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Clean Top Navigation (No watermark inside the bar) */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -23,31 +51,6 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  overflow: hidden; /* Keeps the large watermark neatly inside the white bar */
-}
-
-/* Faint watermark inside the white upper bar only */
-.topbar::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 240px;
-  height: 240px;
-  background-image: url("jemtrax-crest.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  opacity: 0.08; /* Faint enough that nav text stays crisp */
-  pointer-events: none;
-  z-index: 0;
-}
-
-.brand,
-nav {
-  position: relative;
-  z-index: 2; /* Keeps logo and links sharp above the watermark */
 }
 
 .brand {
@@ -61,7 +64,7 @@ nav {
   font-size: 16px;
 }
 
-/* Forces jemtrax-crest.png to appear in .logo on ALL pages automatically */
+/* Corner circle logo on every page */
 .brand .logo,
 .brand img.logo {
   width: 44px;
@@ -99,6 +102,12 @@ nav a.active {
   font-weight: 700;
 }
 
+/* Slightly translucent white cards so the huge watermark shows softly behind them */
+.pro-btn, .card, .container, .box {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(3px);
+}
+
 /* Form Inputs & Buttons */
 input, select, textarea {
   width: 100%;
@@ -108,7 +117,7 @@ input, select, textarea {
   border-radius: 10px;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 button, .btn-primary {
@@ -137,8 +146,6 @@ footer {
   padding: 20px 16px;
   margin-top: 48px;
   font-size: 13px;
-  position: relative;
-  z-index: 2;
 }
 
 footer p {

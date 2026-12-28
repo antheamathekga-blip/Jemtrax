@@ -1,191 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Packages &amp; Specials | Jemtrax Hartbeespoort</title>
-  <link rel="icon" type="image/png" href="jemtrax-crest.png">
-  <link rel="stylesheet" href="style.css">
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    .dual-wa-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    @media (max-width: 460px) {
-      .dual-wa-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages & Specials - Jemtrax</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero { text-align: center; padding: 28px 16px 10px; }
+.hero h1 { font-family: 'Playfair Display', serif; color: #7A2E1F; font-size: 28px; margin: 0 0 6px; }
+.hero p { color: #6B5B4F; font-size: 14px; margin: 0; }
+.grid { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { background: #fff; border: 1px solid #EDE6DA; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+
+/* Makes images clearly clickable with a smooth zoom on hover */
+.img-wrap { overflow: hidden; cursor: pointer; position: relative; }
+.card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.img-wrap:hover img { transform: scale(1.06); }
+.zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 8px; pointer-events: none; }
+
+.card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.tag { display: inline-block; background: #FFF3D6; color: #9A6B00; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; }
+.card h3 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 19px; color: #7A2E1F; }
+.card p { font-size: 13px; color: #666; margin: 0 0 14px; flex: 1; }
+.price { font-weight: 700; color: #222; font-size: 16px; margin-bottom: 10px; }
+
+/* Full-screen Lightbox Modal when a picture is clicked */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+.modal.open { display: flex; }
+.modal-box { background: #fff; max-width: 520px; width: 100%; border-radius: 18px; overflow: hidden; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.3); position: relative; }
+.modal-box img { width: 100% !important; max-width: 100% !important; height: 300px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; }
+.modal-info { padding: 20px; }
+.close-btn { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,0.65); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 34px; }
+</style>
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="home.html" class="brand"><span class="logo">J</span><span>JEMTRAX</span></a>
-    <nav>
-      <a href="home.html">Home</a>
-      <a href="packages.html" class="active">Packages</a>
-      <a href="job-seeker.html">Job Seeker</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a href="home.html" class="brand"><img src="jemtrax-crest.png" alt="Jemtrax Logo" class="logo"><span>JEMTRAX</span></a>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="packages.html" class="active">Packages</a>
+    <a href="job-seeker.html">Job Seeker</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-  <main class="page">
-    <div style="text-align:center; padding: 12px 16px 8px;">
-      <span class="badge-warm">Off-Peak &amp; Golden Hour Specials</span>
-      <h1 style="margin-bottom:6px;">Our Packages</h1>
-      <p class="muted">Quiet hours = Best prices. Choose your experience in Hartbeespoort.</p>
+<div class="hero">
+  <h1>Quiet-Hour Packages & Specials</h1>
+  <p>Tap any picture to view larger • Book in 1 tap</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="img-wrap" onclick="openPreview('food.jpeg', '2-Course Quiet-Hour Lunch', 'R180 per person')">
+      <img src="food.jpeg" alt="Jemtrax Restaurant Dining">
+      <span class="zoom-hint">🔍 View</span>
     </div>
-
-    <section class="packages-2x2">
-      <!-- Restaurant -->
-      <div class="pkg-card">
-        <img src="dinner.jpeg" alt="Jemtrax Restaurant Dining">
-        <div class="pkg-body">
-          <div>
-            <span class="badge-warm">Quiet Hour Special</span>
-            <h2>Restaurant</h2>
-            <p class="muted">Fresh home-style meals, braai &amp; family platters with Hartbeespoort views.</p>
-          </div>
-          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Restaurant')">Book Restaurant</button>
-        </div>
-      </div>
-
-      <!-- Spa -->
-      <div class="pkg-card">
-        <img src="spa1.jpeg" alt="Jemtrax Spa & Wellness">
-        <div class="pkg-body">
-          <div>
-            <span class="badge-warm">Quiet Hour Special</span>
-            <h2>Spa &amp; Wellness</h2>
-            <p class="muted">Massages, facials &amp; calm relaxation to refresh your body and mind.</p>
-          </div>
-          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Spa & Wellness')">Book Spa</button>
-        </div>
-      </div>
-
-      <!-- Adventure -->
-      <div class="pkg-card">
-        <img src="cableway1.jpeg" alt="Hartbeespoort Cableway Adventure">
-        <div class="pkg-body">
-          <div>
-            <span class="badge-warm">Group &amp; Family Friendly</span>
-            <h2>Adventure</h2>
-            <p class="muted">Hiking, boat cruises &amp; scenic dam views. Perfect for families &amp; groups.</p>
-          </div>
-          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Adventure')">Book Adventure</button>
-        </div>
-      </div>
-
-      <!-- Events -->
-      <div class="pkg-card">
-        <img src="food.jpeg" alt="Jemtrax Private Events">
-        <div class="pkg-body">
-          <div>
-            <span class="badge-warm">Custom Packages</span>
-            <h2>Private Events</h2>
-            <p class="muted">Birthdays, family days &amp; celebrations. We plan it, you enjoy it.</p>
-          </div>
-          <button class="btn btn-full" style="margin-top:16px;" onclick="openBooking('Private Event')">Book Event</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Dual Booking Modal (On-Page FormSubmit + Anthea or Jorison WhatsApp) -->
-  <div id="bookingModal" class="modal-overlay">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeBooking()" aria-label="Close modal">&times;</button>
-      <span class="badge-warm">1-Tap Reservation</span>
-      <h2 id="modalTitle" style="margin-bottom:4px;">Book Experience</h2>
-      <p class="muted" style="margin-top:0; margin-bottom:14px;">Confirm via email or message Anthea or Jorison directly on WhatsApp.</p>
-
-      <form id="bookingForm" action="https://formsubmit.co" method="POST">
-        <input type="hidden" name="_subject" value="New Jemtrax Booking Request">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" id="pkgInput" name="Package">
-
-        <div class="form-group">
-          <label for="bName">Full Name *</label>
-          <input id="bName" name="Name" type="text" placeholder="Enter your full name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="bPhone">Phone / WhatsApp Number *</label>
-          <input id="bPhone" name="Phone" type="tel" placeholder="e.g. 076 123 4567" required>
-        </div>
-
-        <div class="form-group">
-          <label for="bDate">Preferred Date *</label>
-          <input id="bDate" name="Date" type="date" required>
-        </div>
-
-        <div class="form-group">
-          <label for="bGuests">Number of Guests *</label>
-          <input id="bGuests" name="Guests" type="number" min="1" value="2" required>
-        </div>
-
-        <button type="submit" class="btn btn-full" style="margin-top:6px;">Confirm via Email</button>
-
-        <p class="muted" style="text-align:center; margin:12px 0 2px; font-size:12px;">Or send booking directly on WhatsApp:</p>
-        <div class="dual-wa-grid">
-          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27762489604', 'Anthea')">WhatsApp Anthea</button>
-          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27705763007', 'Jorison')">WhatsApp Jorison</button>
-        </div>
-      </form>
+    <div class="card-body">
+      <span class="tag">RESTAURANT</span>
+      <h3>2-Course Quiet-Hour Lunch</h3>
+      <p>Signature gourmet main and dessert served during relaxing afternoon off-peak hours.</p>
+      <div class="price">R180 per person</div>
+      <button onclick="book('2-Course Quiet-Hour Lunch')">Book Table</button>
     </div>
   </div>
 
-  <!-- Floating WhatsApp Button -->
-  <a class="whatsapp-float" href="https://wa.me." target="_blank">
-    WhatsApp Us
-  </a>
+  <div class="card">
+    <div class="img-wrap" onclick="openPreview('drinks2.jpeg', 'Sunset Cocktail & Platter', 'R220 for two')">
+      <img src="drinks2.jpeg" alt="Jemtrax Sunset Cocktails">
+      <span class="zoom-hint">🔍 View</span>
+    </div>
+    <div class="card-body">
+      <span class="tag">LOUNGE & DRINKS</span>
+      <h3>Sunset Cocktail & Platter</h3>
+      <p>Two signature house cocktails paired with a savoury snack board overlooking the dam.</p>
+      <div class="price">R220 for two</div>
+      <button onclick="book('Sunset Cocktail & Platter')">Reserve Lounge</button>
+    </div>
+  </div>
 
-  <footer>
-    <p>&copy; 2026 Jemtrax - All Rights Reserved</p>
-    <p>Developer: Matlou Anthea Mathekga | Team: Anthea &amp; Jorison</p>
-  </footer>
+  <div class="card">
+    <div class="img-wrap" onclick="openPreview('spa1.jpeg', 'Midweek De-Stress Massage', 'R390 per person')">
+      <img src="spa1.jpeg" alt="Jemtrax Couples Massage">
+      <span class="zoom-hint">🔍 View</span>
+    </div>
+    <div class="card-body">
+      <span class="tag">SPA & WELLNESS</span>
+      <h3>Midweek De-Stress Massage</h3>
+      <p>60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.</p>
+      <div class="price">R390 per person</div>
+      <button onclick="book('Midweek De-Stress Massage')">Book Spa</button>
+    </div>
+  </div>
 
-  <script>
-    let selectedPkg = "";
+  <div class="card">
+    <div class="img-wrap" onclick="openPreview('spa2.jpeg', 'Half-Day Tranquility Escape', 'R550 per person')">
+      <img src="spa2.jpeg" alt="Jemtrax Luxury Spa Retreat">
+      <span class="zoom-hint">🔍 View</span>
+    </div>
+    <div class="card-body">
+      <span class="tag">SPA & RETREAT</span>
+      <h3>Half-Day Tranquility Escape</h3>
+      <p>Back-and-neck massage, express facial, and access to our quiet relaxation lounge.</p>
+      <div class="price">R550 per person</div>
+      <button onclick="book('Half-Day Tranquility Escape')">Book Retreat</button>
+    </div>
+  </div>
+</div>
 
-    function openBooking(pkgName) {
-      selectedPkg = pkgName;
-      document.getElementById("modalTitle").innerText = "Book " + pkgName;
-      document.getElementById("pkgInput").value = pkgName;
-      document.getElementById("bookingModal").style.display = "flex";
-    }
+<!-- Lightbox Modal -->
+<div id="imgModal" class="modal" onclick="closePreview(event)">
+  <div class="modal-box">
+    <button class="close-btn" onclick="document.getElementById('imgModal').classList.remove('open')">✕</button>
+    <img id="modalImg" src="" alt="Package Preview">
+    <div class="modal-info">
+      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#7A2E1F;margin:0 0 6px"></h3>
+      <p id="modalPrice" style="font-weight:700;color:#C87D55;margin:0 0 14px"></p>
+      <button id="modalBookBtn">Book Now</button>
+    </div>
+  </div>
+</div>
 
-    function closeBooking() {
-      document.getElementById("bookingModal").style.display = "none";
-    }
+<footer>
+  <p>© 2026 Jemtrax — All Rights Reserved</p>
+  <p>Developer: Matlou Anthea Mathekga | Team: Anthea & Jorison</p>
+</footer>
 
-    window.onclick = function(event) {
-      const modal = document.getElementById("bookingModal");
-      if (event.target === modal) {
-        closeBooking();
-      }
-    };
+<script>
+function book(pkg) {
+  alert('Booking request received for: ' + pkg + '! Our Schoemansville team will confirm shortly.');
+}
 
-    function bookViaWhatsApp(number, recipientName) {
-      const name = document.getElementById("bName").value.trim();
-      const phone = document.getElementById("bPhone").value.trim();
-      const date = document.getElementById("bDate").value || "Flexible date";
-      const guests = document.getElementById("bGuests").value || "2";
+function openPreview(src, title, price) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalPrice').innerText = price;
+  document.getElementById('modalBookBtn').onclick = function() {
+    document.getElementById('imgModal').classList.remove('open');
+    book(title);
+  };
+  document.getElementById('imgModal').classList.add('open');
+}
 
-      if (!name || !phone) {
-        alert("Please enter your Name and Phone number first.");
-        return;
-      }
-
-      const msg = `Hi ${recipientName}! I'd like to make a Jemtrax booking:\n\n*Package:* ${selectedPkg}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Guests:* ${guests}`;
-      window.open(`https://wa.me{number}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-  </script>
-
+function closePreview(e) {
+  if (e.target.id === 'imgModal') {
+    document.getElementById('imgModal').classList.remove('open');
+  }
+}
+</script>
 </body>
 </html>

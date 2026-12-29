@@ -6,18 +6,19 @@
 <title>Home - Jemtrax</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.hero { text-align: center; padding: 28px 16px 10px; }
-.hero h1 { font-family: 'Playfair Display', serif; color: #3B135C; font-size: 28px; margin: 8px 0 4px; }
-.hero p { color: #B8860B; font-weight: 600; font-size: 14px; }
-.menu { max-width: 520px; margin: 18px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
-.pro-btn { display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 1.5px solid #F5C518; border-radius: 16px; padding: 16px 18px; text-decoration: none; transition: 0.2s; }
-.pro-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(59, 19, 92, 0.14); border-color: #3B135C; }
-.icon-circle { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #3B135C; color: #F5C518; border: 1.5px solid #F5C518; }
-.pro-btn h3 { margin: 0; color: #3B135C; font-size: 16px; }
-.pro-btn p { margin: 3px 0 0; color: #3B135C; font-size: 13px; }
-.arrow { margin-left: auto; color: #F5C518; font-size: 22px; font-weight: 700; }
-.logout-btn { display: block; max-width: 520px; margin: 16px auto 0; text-align: center; background: #FFFFFF; color: #3B135C; border: 2px solid #3B135C; border-radius: 14px; padding: 13px; text-decoration: none; font-weight: 700; transition: 0.2s; }
-.logout-btn:hover { background: #3B135C; color: #FFFFFF; border-color: #F5C518; }
+.hero { text-align: center; padding: 24px 16px 8px; }
+.hero-crest { width: 105px; height: 74px; border-radius: 10px; border: 2px solid #E6B800; object-fit: cover; margin: 0 auto 12px; display: block; box-shadow: 0 4px 14px rgba(61, 20, 70, 0.18); }
+.hero h1 { font-family: 'Playfair Display', serif; color: #2B1331; font-size: 26px; margin: 4px 0; }
+.hero p { color: #4A1C54; font-size: 13px; margin: 0; }
+.menu { max-width: 520px; margin: 18px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+.pro-btn { display: flex; align-items: center; gap: 14px; border-radius: 14px; padding: 14px 18px; text-decoration: none; transition: 0.2s; }
+.pro-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(61, 20, 70, 0.16); }
+.letter-badge { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: #EDE0F0; color: #3D1446; border: 1px solid #D3B8DA; }
+.pro-btn h3 { margin: 0; color: #2B1331; font-size: 15px; }
+.pro-btn p { margin: 2px 0 0; color: #5C4363; font-size: 12px; }
+.arrow { margin-left: auto; color: #4A1C54; font-size: 18px; font-weight: 700; }
+.logout-btn { display: block; max-width: 520px; margin: 8px auto 0; text-align: center; background: rgba(255, 255, 255, 0.72); color: #2B1331; border: 1.5px solid #4A1C54; border-radius: 12px; padding: 12px; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.2s; }
+.logout-btn:hover { background: #4A1C54; color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -25,46 +26,49 @@
 <header class="topbar">
   <a href="home.html" class="brand"><img src="jemtrax-crest.png" alt="Jemtrax Logo" class="logo"><span>JEMTRAX</span></a>
   <nav>
+    <a href="about.html">About</a>
     <a href="home.html" class="active">Home</a>
     <a href="packages.html">Packages</a>
     <a href="job-seeker.html">Job Seeker</a>
-    <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
 
 <div class="hero">
+  <img src="jemtrax-crest.png" alt="Jemtrax Crest" class="hero-crest">
   <h1>What do you want to do today?</h1>
   <p>Adventure Simplified, Hospitality Amplified — Hartbeespoort</p>
 </div>
 
 <div class="menu">
+  <a class="pro-btn" href="about.html">
+    <span class="letter-badge">A</span>
+    <div><h3>About Jemtrax</h3><p>Our story, Hartbeespoort</p></div>
+    <span class="arrow">›</span>
+  </a>
+
   <a class="pro-btn" href="packages.html">
-    <span class="icon-circle">🍽️</span>
+    <span class="letter-badge">P</span>
     <div><h3>Packages & Specials</h3><p>Restaurant • Spa • Adventure — Book in 1 tap</p></div>
     <span class="arrow">›</span>
   </a>
 
   <a class="pro-btn" href="job-seeker.html">
-    <span class="icon-circle">💼</span>
+    <span class="letter-badge">J</span>
     <div><h3>Join The Jemtrax Squad</h3><p>Seasonal • Temp • Temp to Permanent • Permanent</p></div>
     <span class="arrow">›</span>
   </a>
 
-  <a class="pro-btn" href="about.html">
-    <span class="icon-circle">🌅</span>
-    <div><h3>About Jemtrax</h3><p>Our story, Hartbeespoort</p></div>
-    <span class="arrow">›</span>
-  </a>
-
   <a class="pro-btn" href="contact.html">
-    <span class="icon-circle">📞</span>
+    <span class="letter-badge">C</span>
     <div><h3>Contact Us</h3><p>Find us in Schoemansville</p></div>
     <span class="arrow">›</span>
   </a>
 
   <a class="logout-btn" href="index.html">Log Out</a>
 </div>
+
+<a class="wa-float" href="https://wa.me" target="_blank">WhatsApp Us</a>
 
 <footer>
   <p>© 2026 Jemtrax — All Rights Reserved</p>

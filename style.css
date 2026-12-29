@@ -7,11 +7,33 @@
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background: #FFFFFF;
-  color: #3B135C;
+  background: linear-gradient(180deg, #D5AEDB 0%, #DFC0E4 50%, #D2A8D8 100%);
+  color: #2B1331;
   line-height: 1.5;
   position: relative;
   min-height: 100vh;
+}
+
+/* Giant faint crest watermark centered behind every page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78vmin;
+  height: 78vmin;
+  min-width: 440px;
+  min-height: 440px;
+  max-width: 760px;
+  max-height: 760px;
+  background-image: url("jemtrax-crest.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
 }
 
 header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
@@ -19,14 +41,15 @@ header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
   z-index: 2;
 }
 
-/* White Top Navigation with Gold Border */
+/* Frosted Top Navigation Bar */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px;
-  background: #FFFFFF;
-  border-bottom: 2px solid #F5C518;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid #E6B800;
   flex-wrap: wrap;
   gap: 12px;
   position: sticky;
@@ -39,148 +62,138 @@ header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #3B135C;
+  color: #3D1446;
   font-weight: 700;
   letter-spacing: 3px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
-/* Round Circle Crest Logo in the Top Bar */
+/* Round Circle Crest Logo */
 .logo,
 .brand .logo,
 .brand img.logo {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 2px solid #F5C518;
-  background-color: #3B135C;
+  border: 1.5px solid #E6B800;
+  background-color: #FFFFFF;
   background-image: url("jemtrax-crest.png");
-  background-size: contain;
-  background-repeat: no-repeat;
+  background-size: cover;
   background-position: center;
-  object-fit: contain;
+  object-fit: cover;
   font-size: 0 !important;
   color: transparent !important;
   display: inline-block;
   flex-shrink: 0;
 }
 
-/* Large Round Circle Crest Logo on the Login Page */
 .top .logo,
 .login-logo {
-  width: 110px;
-  height: 110px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   margin: 0 auto 12px;
   display: block;
-  border: 2.5px solid #F5C518;
-  background: #3B135C;
-  object-fit: contain;
-  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.18);
+  border: 2px solid #E6B800;
+  background: #FFFFFF;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(61, 20, 70, 0.18);
 }
 
 nav {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-  position: relative;
-  z-index: 101;
 }
 
 nav a {
   text-decoration: none;
-  color: #3B135C;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 6px 10px;
-  cursor: pointer;
+  color: #3D1446;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 4px 2px;
   transition: 0.2s;
 }
 
 nav a:hover,
 nav a.active {
-  color: #3B135C;
-  background: #F5C518;
-  border-radius: 8px;
+  color: #2B0D33;
+  font-weight: 700;
+  border-bottom: 2px solid #3D1446;
 }
 
-/* Professional Photo Sizing */
-img:not(.logo):not(.login-logo) {
-  display: block;
-  width: 100%;
-  max-width: 560px;
-  height: 240px;
-  object-fit: cover;
-  margin: 16px auto;
-  border-radius: 14px;
-  border: 2px solid #F5C518;
-  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.12);
-}
-
-.card img {
-  max-width: 100%;
-  height: 200px;
-  margin: 0;
-  border-radius: 0;
-  border: none;
-  box-shadow: none;
-}
-
-/* White Cards with Gold Borders */
+/* Frosted Translucent Cards */
 .pro-btn, .card, .container, .box {
-  background: #FFFFFF;
-  border: 1.5px solid #F5C518;
-  box-shadow: 0 4px 16px rgba(59, 19, 92, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid #E6B800;
+  box-shadow: 0 4px 16px rgba(61, 20, 70, 0.10);
 }
 
-/* Form Inputs & Royal Purple Buttons */
+/* Form Inputs & Dark Plum Buttons */
 input, select, textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 14px;
   margin: 8px 0;
-  border: 1.5px solid #3B135C;
+  border: 1px solid #9D7BA4;
   border-radius: 10px;
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  background: #FFFFFF;
-  color: #3B135C;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: #F5C518;
-  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.3);
+  background: rgba(255, 255, 255, 0.85);
+  color: #2B1331;
 }
 
 button, .btn-primary {
   width: 100%;
-  padding: 13px;
+  padding: 12px 18px;
   margin-top: 8px;
-  background: #3B135C;
+  background: #4A1C54;
   color: #FFFFFF;
-  border: 2px solid #F5C518;
+  border: 1.5px solid #E6B800;
   border-radius: 10px;
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
   transition: 0.2s;
 }
 
 button:hover, .btn-primary:hover {
-  background: #F5C518;
-  color: #3B135C;
-  border-color: #3B135C;
+  background: #35113D;
+  color: #F5C518;
 }
 
-/* Royal Purple & Gold Footer */
-footer {
-  background: #3B135C;
+/* Floating Bottom-Right WhatsApp Us Pill */
+.wa-float {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #4A1C54;
   color: #FFFFFF;
-  border-top: 3px solid #F5C518;
-  text-align: center;
-  padding: 20px 16px;
-  margin-top: 48px;
+  border: 1.5px solid #E6B800;
+  padding: 10px 18px;
+  border-radius: 999px;
   font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(43, 19, 49, 0.28);
+  z-index: 200;
+  transition: 0.2s;
+}
+
+.wa-float:hover {
+  background: #35113D;
+  color: #F5C518;
+}
+
+/* Translucent Footer Bar */
+footer {
+  background: rgba(255, 255, 255, 0.35);
+  border-top: 1px solid rgba(230, 184, 0, 0.5);
+  color: #2B1331;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 48px;
+  font-size: 12px;
 }
 
 footer p {

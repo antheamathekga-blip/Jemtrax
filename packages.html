@@ -1,199 +1,203 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Packages & Specials - Jemtrax</title>
-<link rel="stylesheet" href="style.css">
-<style>
-.hero { text-align: center; padding: 28px 16px 10px; }
-.hero h1 { font-family: 'Playfair Display', serif; color: #3B135C; font-size: 28px; margin: 0 0 6px; }
-.hero p { color: #3B135C; font-weight: 600; font-size: 14px; margin: 0; }
-.grid { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-.card { background: #FFFFFF; border: 1.5px solid #F5C518; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-
-.img-wrap { overflow: hidden; cursor: pointer; position: relative; border-bottom: 2px solid #F5C518; }
-.card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease; }
-.img-wrap:hover img { transform: scale(1.06); }
-.zoom-hint { position: absolute; bottom: 8px; right: 8px; background: #3B135C; color: #F5C518; border: 1px solid #F5C518; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; pointer-events: none; }
-
-.card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-.tag { display: inline-block; background: #3B135C; color: #F5C518; border: 1px solid #F5C518; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; }
-.card h3 { font-family: 'Playfair Display', serif; margin: 0 0 6px; font-size: 19px; color: #3B135C; }
-.card p { font-size: 13px; color: #3B135C; margin: 0 0 16px; flex: 1; }
-
-.modal { display: none; position: fixed; inset: 0; background: rgba(59, 19, 92, 0.85); z-index: 999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
-.modal.open { display: flex; }
-.modal-box { background: #FFFFFF; border: 2px solid #F5C518; max-width: 480px; width: 100%; border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 12px 32px rgba(0,0,0,0.35); position: relative; margin: auto; }
-.modal-box img { width: 100% !important; max-width: 100% !important; height: 210px !important; object-fit: cover !important; margin: 0 !important; border-radius: 0 !important; border: none !important; border-bottom: 2px solid #F5C518 !important; }
-.modal-info { padding: 20px; }
-.close-btn { position: absolute; top: 10px; right: 12px; background: #3B135C; color: #F5C518; border: 1.5px solid #F5C518; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; padding: 0; margin: 0; line-height: 30px; text-align: center; }
-
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.field-label { display: block; font-size: 12px; font-weight: 600; color: #3B135C; margin-top: 8px; }
-.modal-info input, .modal-info select { margin: 4px 0 6px; padding: 10px 12px; }
-.confirm-box { background: #FFFFFF; border: 2px solid #F5C518; border-radius: 12px; padding: 14px; margin-top: 12px; text-align: center; display: none; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signature Packages &amp; Specials | Jemtrax</title>
+  <link rel="icon" type="image/png" href="jemtrax-crest.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    .pkg-card {
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-3px);
+    }
+    .dual-wa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 460px) {
+      .dual-wa-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
-  <a href="home.html" class="brand"><img src="jemtrax-crest.png" alt="Jemtrax Logo" class="logo"><span>JEMTRAX</span></a>
-  <nav>
-    <a href="home.html">Home</a>
-    <a href="packages.html" class="active">Packages</a>
-    <a href="job-seeker.html">Job Seeker</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+  <header class="topbar">
+    <a href="home.html" class="brand">
+      <img src="jemtrax-crest.png" alt="Jemtrax" class="nav-logo-img">
+      <span>JEMTRAX</span>
+    </a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="home.html">Home</a>
+      <a href="packages.html" class="active">Packages</a>
+      <a href="job-seeker.html">Job Seeker</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
-<div class="hero">
-  <h1>Signature Packages & Specials</h1>
-  <p>Tap any picture or button to choose your date, time & guests</p>
-</div>
+  <main class="page">
+    <div style="text-align:center; padding: 12px 16px 8px;">
+      <h1>Signature Packages &amp; Specials</h1>
+    </div>
 
-<div class="grid">
-  <div class="card">
-    <div class="img-wrap" onclick="openBooking('food.jpeg', '2-Course Signature Lunch', 'Signature gourmet main and dessert served in a relaxing setting.')">
-      <img src="food.jpeg" alt="Jemtrax Restaurant Dining">
-      <span class="zoom-hint">View & Book</span>
-    </div>
-    <div class="card-body">
-      <span class="tag">RESTAURANT</span>
-      <h3>2-Course Signature Lunch</h3>
-      <p>Signature gourmet main and dessert served in a relaxing setting.</p>
-      <button onclick="openBooking('food.jpeg', '2-Course Signature Lunch', 'Signature gourmet main and dessert served in a relaxing setting.')">Book Table</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="img-wrap" onclick="openBooking('drinks2.jpeg', 'Sunset Cocktail & Platter', 'Two signature house cocktails paired with a savoury snack board overlooking the dam.')">
-      <img src="drinks2.jpeg" alt="Jemtrax Sunset Cocktails">
-      <span class="zoom-hint">View & Book</span>
-    </div>
-    <div class="card-body">
-      <span class="tag">LOUNGE & DRINKS</span>
-      <h3>Sunset Cocktail & Platter</h3>
-      <p>Two signature house cocktails paired with a savoury snack board overlooking the dam.</p>
-      <button onclick="openBooking('drinks2.jpeg', 'Sunset Cocktail & Platter', 'Two signature house cocktails paired with a savoury snack board overlooking the dam.')">Reserve Lounge</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="img-wrap" onclick="openBooking('spa1.jpeg', 'De-Stress Full Body Massage', '60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.')">
-      <img src="spa1.jpeg" alt="Jemtrax Couples Massage">
-      <span class="zoom-hint">View & Book</span>
-    </div>
-    <div class="card-body">
-      <span class="tag">SPA & WELLNESS</span>
-      <h3>De-Stress Full Body Massage</h3>
-      <p>60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.</p>
-      <button onclick="openBooking('spa1.jpeg', 'De-Stress Full Body Massage', '60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.')">Book Spa</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="img-wrap" onclick="openBooking('spa2.jpeg', 'Half-Day Tranquility Escape', 'Back-and-neck massage, express facial, and access to our private relaxation lounge.')">
-      <img src="spa2.jpeg" alt="Jemtrax Luxury Spa Retreat">
-      <span class="zoom-hint">View & Book</span>
-    </div>
-    <div class="card-body">
-      <span class="tag">SPA & RETREAT</span>
-      <h3>Half-Day Tranquility Escape</h3>
-      <p>Back-and-neck massage, express facial, and access to our private relaxation lounge.</p>
-      <button onclick="openBooking('spa2.jpeg', 'Half-Day Tranquility Escape', 'Back-and-neck massage, express facial, and access to our private relaxation lounge.')">Book Retreat</button>
-    </div>
-  </div>
-</div>
-
-<div id="imgModal" class="modal" onclick="closePreview(event)">
-  <div class="modal-box">
-    <button class="close-btn" onclick="closeModal()">X</button>
-    <img id="modalImg" src="" alt="Package Preview">
-    <div class="modal-info">
-      <h3 id="modalTitle" style="font-family:'Playfair Display',serif;color:#3B135C;margin:0 0 4px"></h3>
-      <p id="modalDesc" style="font-size:13px;color:#3B135C;margin:0 0 12px"></p>
-
-      <div id="bookingForm">
-        <div class="form-row">
+    <section class="packages-2x2">
+      <!-- Restaurant -->
+      <div class="pkg-card" onclick="openBooking('2-Course Signature Lunch')">
+        <img src="food.jpeg" alt="2-Course Signature Lunch">
+        <div class="pkg-body">
           <div>
-            <label class="field-label" for="bDate">Preferred Date *</label>
-            <input type="date" id="bDate">
+            <span class="badge-warm">RESTAURANT</span>
+            <h2>2-Course Signature Lunch</h2>
+            <p class="muted">Signature gourmet main and dessert served in a relaxing setting.</p>
           </div>
-          <div>
-            <label class="field-label" for="bTime">Preferred Time *</label>
-            <select id="bTime">
-              <option value="10:00">10:00 (Morning)</option>
-              <option value="12:00">12:00 (Midday)</option>
-              <option value="14:30">14:30 (Afternoon)</option>
-              <option value="16:30">16:30 (Pre-Sunset)</option>
-              <option value="18:00">18:00 (Evening)</option>
-            </select>
-          </div>
+          <button type="button" class="btn btn-full" style="margin-top:16px;" onclick="event.stopPropagation(); openBooking('2-Course Signature Lunch');">Book Table</button>
         </div>
-
-        <div class="form-row">
-          <div>
-            <label class="field-label" for="bGuests">Number of Guests *</label>
-            <select id="bGuests">
-              <option value="1 Guest">1 Guest</option>
-              <option value="2 Guests" selected>2 Guests</option>
-              <option value="3 Guests">3 Guests</option>
-              <option value="4 Guests">4 Guests</option>
-              <option value="5+ Guests">5+ Guests (Group)</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="bName">Your Name *</label>
-            <input type="text" id="bName" placeholder="Enter your name">
-          </div>
-        </div>
-
-        <label class="field-label" for="bPhone">Phone / WhatsApp *</label>
-        <input type="tel" id="bPhone" placeholder="Enter your phone or WhatsApp">
-
-        <button onclick="submitBooking()">Confirm Booking</button>
       </div>
 
-      <div id="confirmBox" class="confirm-box">
-        <p id="confirmText" style="margin:0 0 10px;font-size:14px;color:#3B135C"></p>
-        <button onclick="closeModal()">Done</button>
+      <!-- Lounge & Drinks -->
+      <div class="pkg-card" onclick="openBooking('Sunset Cocktail & Platter')">
+        <img src="drinks.jpeg" alt="Sunset Cocktail & Platter">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">LOUNGE &amp; DRINKS</span>
+            <h2>Sunset Cocktail &amp; Platter</h2>
+            <p class="muted">Two signature house cocktails paired with a savoury snack board overlooking the dam.</p>
+          </div>
+          <button type="button" class="btn btn-full" style="margin-top:16px;" onclick="event.stopPropagation(); openBooking('Sunset Cocktail & Platter');">Reserve Lounge</button>
+        </div>
       </div>
+
+      <!-- Spa & Wellness -->
+      <div class="pkg-card" onclick="openBooking('De-Stress Full Body Massage')">
+        <img src="spa1.jpeg" alt="De-Stress Full Body Massage">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">SPA &amp; WELLNESS</span>
+            <h2>De-Stress Full Body Massage</h2>
+            <p class="muted">60-minute full-body Swedish or aromatherapy massage with complimentary herbal tea.</p>
+          </div>
+          <button type="button" class="btn btn-full" style="margin-top:16px;" onclick="event.stopPropagation(); openBooking('De-Stress Full Body Massage');">Book Spa</button>
+        </div>
+      </div>
+
+      <!-- Spa & Retreat -->
+      <div class="pkg-card" onclick="openBooking('Half-Day Tranquility Escape')">
+        <img src="spa2.jpeg" alt="Half-Day Tranquility Escape">
+        <div class="pkg-body">
+          <div>
+            <span class="badge-warm">SPA &amp; RETREAT</span>
+            <h2>Half-Day Tranquility Escape</h2>
+            <p class="muted">Back-and-neck massage, express facial, and light refreshments.</p>
+          </div>
+          <button type="button" class="btn btn-full" style="margin-top:16px;" onclick="event.stopPropagation(); openBooking('Half-Day Tranquility Escape');">Book Retreat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Modal Popup -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeBooking()" aria-label="Close modal">&times;</button>
+      <span class="badge-warm">Reservation</span>
+      <h2 id="modalTitle" style="margin-bottom:4px;">Book Package</h2>
+      <p class="muted" style="margin-top:0; margin-bottom:14px;">Choose your date, time &amp; guests below.</p>
+
+      <form id="bookingForm" action="https://formsubmit.co" method="POST">
+        <input type="hidden" name="_subject" value="New Jemtrax Booking Request">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" id="pkgInput" name="Package">
+
+        <div class="form-group">
+          <label for="bName">Full Name *</label>
+          <input id="bName" name="Name" type="text" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bPhone">Phone / WhatsApp Number *</label>
+          <input id="bPhone" name="Phone" type="tel" placeholder="e.g. 076 123 4567" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bDate">Preferred Date *</label>
+          <input id="bDate" name="Date" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bTime">Preferred Time *</label>
+          <input id="bTime" name="Time" type="time" value="12:00" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bGuests">Number of Guests *</label>
+          <input id="bGuests" name="Guests" type="number" min="1" value="2" required>
+        </div>
+
+        <button type="submit" class="btn btn-full" style="margin-top:6px;">Confirm via Email</button>
+
+        <p class="muted" style="text-align:center; margin:12px 0 2px; font-size:12px;">Or send booking directly on WhatsApp:</p>
+        <div class="dual-wa-grid">
+          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27762489604', 'Anthea')">WhatsApp Anthea</button>
+          <button type="button" class="btn btn-ghost" onclick="bookViaWhatsApp('27705763007', 'Jorison')">WhatsApp Jorison</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<footer>
-  <p>© 2026 Jemtrax — All Rights Reserved</p>
-  <p>Developer: Matlou Anthea Mathekga | Team: Anthea & Jorison</p>
-</footer>
+  <a class="whatsapp-float" href="https://wa.me." target="_blank">
+    WhatsApp Us
+  </a>
 
-<script>
-let activePackage = '';
+  <footer>
+    <p>&copy; 2026 Jemtrax - All Rights Reserved</p>
+    <p>Developer: Matlou Anthea Mathekga | Team: Anthea &amp; Jorison</p>
+  </footer>
 
-function openBooking(src, title, desc) {
-  activePackage = title;
-  document.getElementById('modalImg').src = src;
-  document.getElementById('modalTitle').innerText = title;
-  document.getElementById('modalDesc').innerText = desc;
-  document.getElementById('bookingForm').style.display = 'block';
-  document.getElementById('confirmBox').style.display = 'none';
+  <script>
+    let selectedPkg = "";
 
-  const today = new Date().toISOString().split('T')[0];
-  const dateInput = document.getElementById('bDate');
-  dateInput.min = today;
-  if (!dateInput.value) dateInput.value = today;
-
-  try {
-    const savedUser = JSON.parse(localStorage.getItem('jemtrax_current'));
-    if (savedUser) {
-      if (savedUser.name && savedUser.name !== 'Guest') {
-        document.getElementById('bName').value = savedUser.name;
-      }
-      if (savedUser.phone) {
-        document.getElementById('bPhone').value = savedUser.phone;
-      }
+    function openBooking(pkgName) {
+      selectedPkg = pkgName;
+      document.getElementById("modalTitle").innerText = "Book " + pkgName;
+      document.getElementById("pkgInput").value = pkgName;
+      document.getElementById("bookingModal").style.display = "flex";
     }
-  } catch (e) {}
 
+    function closeBooking() {
+      document.getElementById("bookingModal").style.display = "none";
+    }
+
+    window.addEventListener("click", function(event) {
+      const modal = document.getElementById("bookingModal");
+      if (event.target === modal) {
+        closeBooking();
+      }
+    });
+
+    function bookViaWhatsApp(number, recipientName) {
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const date = document.getElementById("bDate").value || "Flexible date";
+      const time = document.getElementById("bTime").value || "Flexible time";
+      const guests = document.getElementById("bGuests").value || "2";
+
+      if (!name || !phone) {
+        alert("Please enter your Name and Phone number first.");
+        return;
+      }
+
+      const msg = `Hi ${recipientName}! I'd like to make a Jemtrax booking:\n\n*Package:* ${selectedPkg}\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Time:* ${time}\n*Guests:* ${guests}`;
+      window.open(`https://wa.me{number}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>

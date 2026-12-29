@@ -1,15 +1,13 @@
 :root {
-  --bg-page: #16121E;             /* Deep midnight-plum dark background */
-  --bg-surface: #211B2D;          /* Elevated dark plum-charcoal cards & topbar */
-  --bg-input: #1A1524;            /* Recessed dark input fields */
-  --border-subtle: #352C47;       /* Muted dark violet border */
-  --brand-primary: #3E4C47;       /* Slate-olive badge & floating button */
-  --brand-hover: #2E3935;
-  --accent-bronze: #A68A64;       /* Warm brushed bronze primary buttons & borders */
-  --accent-bronze-hover: #B89B74; /* Brighter bronze on dark hover */
-  --accent-lavender: #C9BBE0;     /* Soft lavender for headings & active links */
-  --text-main: #F2EFF7;           /* Crisp off-white text */
-  --text-muted: #AFA6BF;          /* Muted lavender-grey for subtitles */
+  --bg-page: #2A0332;             /* Rich Deep Purple page background (derived from #36013F) */
+  --bg-surface: #3B0B47;          /* Elevated Deep Purple cards & topbar so text pops clearly */
+  --bg-input: #220229;            /* Recessed dark purple input fields */
+  --border-subtle: #6A1B7A;       /* Clear purple border so cards & inputs stand out */
+  --purple-main: #800080;         /* Classic Purple (#800080) from your swatch */
+  --purple-bright: #9E2A9E;       /* Brighter purple hover & accent border */
+  --accent-bronze: #C5A476;       /* Kept: Warm brushed bronze for subtle highlights & logo ring */
+  --text-main: #FFFFFF;           /* Crisp pure white text for maximum readability */
+  --text-muted: #E6D6EC;          /* Bright soft lavender-white for descriptions (high contrast) */
 }
 
 * {
@@ -19,7 +17,7 @@
 body {
   margin: 0;
   background: var(--bg-page) !important;
-  color: var(--text-main);
+  color: var(--text-main) !important;
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.55;
 }
@@ -55,13 +53,13 @@ body > img:first-of-type,
   background: #FFFFFF;
 }
 
-/* Unified Dark Top Navigation */
+/* Unified Deep Purple Top Navigation */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 20px;
-  background: var(--bg-surface);
+  background: var(--bg-surface) !important;
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -73,7 +71,7 @@ body > img:first-of-type,
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--text-main);
+  color: #FFFFFF !important;
   font-weight: 700;
   letter-spacing: 1.5px;
   font-size: 15px;
@@ -83,7 +81,7 @@ body > img:first-of-type,
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--brand-primary);
+  background: var(--purple-main);
   color: #FFFFFF;
   border: 1.5px solid var(--accent-bronze);
   display: flex;
@@ -101,7 +99,7 @@ body > img:first-of-type,
 
 .topbar nav a {
   text-decoration: none;
-  color: var(--text-muted);
+  color: var(--text-muted) !important;
   font-size: 14px;
   font-weight: 500;
   transition: color 0.2s;
@@ -109,27 +107,32 @@ body > img:first-of-type,
 
 .topbar nav a:hover,
 .topbar nav a.active {
-  color: var(--accent-lavender);
-  font-weight: 600;
-  border-bottom: 2px solid var(--accent-bronze);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-bottom: 2px solid var(--purple-bright);
   padding-bottom: 2px;
 }
 
-/* Layout & Elevated Dark Cards */
+/* Layout & Elevated Deep Purple Cards */
 .page {
-  max-width: 900px;
+  max-width: 960px;
   margin: 24px auto;
   padding: 0 16px;
 }
 
 .card,
+.pkg-card,
 .pro-btn {
   background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.card {
   margin-bottom: 18px;
   padding: 22px;
-  border-radius: 14px;
-  border: 1px solid var(--border-subtle) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 .pro-btn {
@@ -138,42 +141,41 @@ body > img:first-of-type,
 }
 
 .pro-btn:hover {
-  border-color: var(--accent-bronze) !important;
-}
-
-.pro-btn h3 {
-  color: var(--text-main) !important;
-}
-
-.pro-btn p {
-  color: var(--text-muted) !important;
+  border-color: var(--purple-bright) !important;
 }
 
 .icon-circle {
-  background: var(--bg-input) !important;
+  background: var(--purple-main) !important;
   border-color: var(--accent-bronze) !important;
-  color: var(--accent-lavender) !important;
+  color: #FFFFFF !important;
 }
 
-h1, h2, h3 {
+/* High-Contrast Headings & Descriptions */
+h1, h2, h3,
+.pkg-card h2,
+.pkg-card h3,
+.pro-btn h3 {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  color: var(--accent-lavender);
+  color: #FFFFFF !important;
   margin-top: 0;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
 
-.muted {
-  color: var(--text-muted);
+p, .muted,
+.pkg-card p,
+.pro-btn p,
+.hero p {
+  color: var(--text-muted) !important;
   font-size: 14px;
 }
 
-/* Special Badge (Dark Plum with Warm Bronze Border) */
+/* Special Badges (Purple Pill with Crisp White Text) */
 .badge-warm {
   display: inline-block;
-  background: #2B233A;
-  color: #D9C3A3;
-  border: 1px solid var(--accent-bronze);
+  background: var(--purple-main) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--purple-bright) !important;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -181,15 +183,15 @@ h1, h2, h3 {
   margin-bottom: 8px;
 }
 
-/* Primary Action Buttons (Warm Bronze) */
+/* Primary Action Buttons (Vibrant Purple #800080) */
 button, .btn {
   display: inline-block;
-  background: var(--accent-bronze);
-  color: #FFFFFF;
-  border: 1px solid var(--accent-bronze);
+  background: var(--purple-main) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--purple-bright) !important;
   padding: 12px 18px;
   border-radius: 10px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 14px;
   text-decoration: none;
   text-align: center;
@@ -198,20 +200,20 @@ button, .btn {
 }
 
 button:hover, .btn:hover {
-  background: var(--accent-bronze-hover);
+  background: var(--purple-bright) !important;
   transform: translateY(-1px);
 }
 
-/* Secondary Buttons (Warm Bronze Outline on Dark) */
+/* Secondary Buttons (Crisp White/Lavender Outline on Deep Purple) */
 .btn-ghost {
-  background: transparent;
-  color: var(--accent-lavender);
-  border: 1.5px solid var(--accent-bronze);
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--purple-bright) !important;
 }
 
 .btn-ghost:hover {
-  background: #2B233A;
-  color: #FFFFFF;
+  background: var(--purple-main) !important;
+  color: #FFFFFF !important;
 }
 
 .btn-full {
@@ -219,7 +221,7 @@ button:hover, .btn:hover {
   display: block;
 }
 
-/* Dark Forms & Inputs */
+/* Forms, Labels & Inputs */
 .form-group {
   margin-bottom: 14px;
   text-align: left;
@@ -229,65 +231,85 @@ label {
   display: block;
   font-weight: 600;
   font-size: 13px;
-  color: var(--accent-lavender);
-  margin-bottom: 5px;
+  color: #FFFFFF !important;
+  margin-bottom: 6px;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--border-subtle);
+  padding: 12px;
+  border: 1.5px solid var(--border-subtle) !important;
   border-radius: 10px;
   font-size: 14px;
   font-family: inherit;
-  color: var(--text-main);
-  background: var(--bg-input);
+  color: #FFFFFF !important;
+  background: var(--bg-input) !important;
+  color-scheme: dark;
 }
 
-input::placeholder, textarea::placeholder {
-  color: #7D748E;
+/* Fixes browser autofill turning inputs white */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-box-shadow: 0 0 0px 1000px #220229 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #C7B2D0 !important;
+  opacity: 1;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--accent-bronze);
+  border-color: var(--purple-bright) !important;
 }
 
-/* File Upload Box (Job Seeker Page) */
+/* File Upload Box & "No file chosen" contrast */
 .file-upload-box {
-  border: 1.5px dashed var(--accent-bronze);
-  background: var(--bg-input);
+  border: 1.5px dashed var(--purple-bright) !important;
+  background: var(--bg-input) !important;
   border-radius: 12px;
   padding: 14px;
   text-align: left;
-  transition: background 0.2s;
 }
 
-.file-upload-box:hover {
-  background: #282136;
+input[type="file"] {
+  color: #FFFFFF !important;
+  border: none !important;
+  padding: 4px 0 !important;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--purple-main);
+  color: #FFFFFF;
+  border: 1px solid var(--purple-bright);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.file-hint {
+  font-size: 12px;
+  color: var(--text-muted) !important;
+  margin: 6px 0 0;
 }
 
 /* 2x2 Package Grid */
 .packages-2x2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 20px;
   margin-top: 16px;
 }
 
-@media (max-width: 650px) {
-  .packages-2x2 {
-    grid-template-columns: 1fr;
-  }
-}
-
 .pkg-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
   overflow: hidden;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
 }
@@ -344,23 +366,23 @@ details.faq-item:last-child {
 
 details.faq-item summary {
   font-weight: 600;
-  color: var(--accent-lavender);
+  color: #FFFFFF !important;
   cursor: pointer;
   font-size: 15px;
 }
 
 details.faq-item p {
   margin: 8px 0 0;
-  color: var(--text-muted);
+  color: var(--text-muted) !important;
   font-size: 14px;
 }
 
-/* Dark Booking Modal Popup */
+/* Booking Modal Popup */
 .modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 15, 0.78);
+  background: rgba(18, 1, 22, 0.85);
   z-index: 1000;
   align-items: center;
   justify-content: center;
@@ -368,24 +390,25 @@ details.faq-item p {
 }
 
 .modal-box {
-  background: var(--bg-surface);
+  background: var(--bg-surface) !important;
+  color: #FFFFFF !important;
   max-width: 440px;
   width: 100%;
   border-radius: 14px;
   padding: 24px;
   position: relative;
-  border: 1px solid var(--accent-bronze);
+  border: 1.5px solid var(--purple-bright);
 }
 
 .modal-close {
   position: absolute;
   top: 14px;
   right: 16px;
-  background: none;
-  border: none;
-  font-size: 22px;
+  background: none !important;
+  border: none !important;
+  font-size: 24px;
   cursor: pointer;
-  color: var(--text-muted);
+  color: #FFFFFF !important;
   padding: 0;
 }
 
@@ -394,26 +417,26 @@ details.faq-item p {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background: var(--brand-primary);
-  color: #FFFFFF;
-  border: 1.5px solid var(--accent-bronze);
+  background: var(--purple-main) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--accent-bronze) !important;
   padding: 11px 18px;
   border-radius: 50px;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   z-index: 999;
 }
 
 .whatsapp-float:hover {
-  background: var(--brand-hover);
+  background: var(--purple-bright) !important;
 }
 
-/* Unified Dark Footer */
+/* Unified Deep Purple Footer */
 footer {
-  background: #1B1626;
-  color: var(--text-muted);
+  background: #220229 !important;
+  color: var(--text-muted) !important;
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   padding: 20px 16px;

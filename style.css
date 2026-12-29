@@ -1,12 +1,13 @@
 :root {
-  --bg-page: #F7F6F3;
-  --bg-surface: #FFFFFF;
-  --border-subtle: #E4E2DC;
-  --brand-primary: #3E4C47;
-  --brand-hover: #2E3935;
-  --accent-bronze: #A68A64;
-  --accent-bronze-hover: #8E7452;
-  --accent-sage: #7B877E;
+  --bg-page: #F8F6FC;           /* Very light, airy lavender-purple page background */
+  --bg-surface: #FFFFFF;        /* Crisp white cards and topbar */
+  --border-subtle: #E5E1EC;     /* Subtle soft lavender-stone border */
+  --brand-primary: #3E4C47;     /* Kept: Calm slate-olive */
+  --brand-hover: #2E3935;       /* Kept: Darker slate-olive */
+  --accent-bronze: #A68A64;     /* Kept: Warm brushed bronze */
+  --accent-bronze-hover: #8E7452; /* Kept: Darker warm bronze */
+  --accent-sage: #7B877E;       /* Kept: Soft sage */
+  --lavender-tint: #F1EDF8;     /* Very light purple tint for subtle highlights */
   --text-main: #2C302E;
   --text-muted: #686E6B;
 }
@@ -23,19 +24,24 @@ body {
   line-height: 1.55;
 }
 
-/* Circular Logo Badge (Applies to .circle-logo, .crest-hero, and .hero-crest) */
+/* Circular Logo Badge (Keeps logo neat at 150px circle) */
+.login-wrapper img,
+.top img,
+header + img,
+body > img:first-of-type,
 .circle-logo,
 .crest-hero,
 .hero-crest {
-  width: 210px !important;
-  height: 210px !important;
-  max-width: 210px !important;
+  width: 150px !important;
+  height: 150px !important;
+  max-width: 150px !important;
+  max-height: 150px !important;
   border-radius: 50% !important;
   object-fit: cover !important;
   display: block;
-  margin: 0 auto 18px;
+  margin: 0 auto 16px;
   background: #FFFFFF;
-  border: none !important;
+  border: 2px solid var(--accent-bronze) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
@@ -137,20 +143,20 @@ h1, h2, h3 {
   font-size: 14px;
 }
 
-/* Warm Bronze Special Badge */
+/* Special Badge (Keeps warm bronze text on subtle lavender-tinted pill) */
 .badge-warm {
   display: inline-block;
-  background: #F4EFE6;
+  background: var(--lavender-tint);
   color: #7A6242;
   border: 1px solid #DFD3C0;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
   margin-bottom: 8px;
 }
 
-/* Primary Action Buttons */
+/* Primary Action Buttons (Kept: Warm Bronze) */
 button, .btn {
   display: inline-block;
   background: var(--accent-bronze);
@@ -171,7 +177,7 @@ button:hover, .btn:hover {
   transform: translateY(-1px);
 }
 
-/* Secondary Buttons */
+/* Secondary Buttons (Kept: Slate-Olive Outline with Light Purple Hover) */
 .btn-ghost {
   background: transparent;
   color: var(--brand-primary);
@@ -179,7 +185,7 @@ button:hover, .btn:hover {
 }
 
 .btn-ghost:hover {
-  background: #EFECE6;
+  background: var(--lavender-tint);
   color: var(--brand-primary);
 }
 
@@ -216,6 +222,20 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent-bronze);
+}
+
+/* File Upload Box (Job Seeker Page) */
+.file-upload-box {
+  border: 1.5px dashed var(--accent-bronze);
+  background: var(--bg-page);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.file-upload-box:hover {
+  background: var(--lavender-tint);
 }
 
 /* 2x2 Package Grid */
@@ -340,7 +360,7 @@ details.faq-item p {
   padding: 0;
 }
 
-/* Floating WhatsApp Pill */
+/* Floating WhatsApp Pill (Kept: Slate-Olive with Warm Bronze Border) */
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
@@ -361,9 +381,9 @@ details.faq-item p {
   background: var(--brand-hover);
 }
 
-/* Unified Footer */
+/* Unified Footer (Soft Very Light Purple Tint) */
 footer {
-  background: #ECEAE4;
+  background: var(--lavender-tint);
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
   text-align: center;

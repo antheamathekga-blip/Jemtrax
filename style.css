@@ -1,14 +1,4 @@
-:root {
-  --bg-page: #DF9CF4;             /* Middle swatch from your Violent Violets palette */
-  --bg-surface: #FFFFFF;          /* Crisp white cards & topbar so content pops cleanly */
-  --bg-input: #FAF4FD;            /* Soft light lavender input fields */
-  --border-subtle: #C982DF;       /* Coordinated violet border */
-  --violet-deep: #6E2B85;         /* Rich violet for primary buttons & headings */
-  --violet-hover: #561E69;        /* Darker violet on button hover */
-  --accent-bronze: #A68A64;       /* Warm brushed bronze ring on your circular logo */
-  --text-main: #24162B;           /* Deep plum-charcoal for sharp readability */
-  --text-muted: #573E63;          /* Muted plum-grey for subtitles */
-}
+@import url('https://googleapis.com');
 
 * {
   box-sizing: border-box;
@@ -16,51 +6,29 @@
 
 body {
   margin: 0;
-  background: var(--bg-page) !important;
-  color: var(--text-main) !important;
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  line-height: 1.55;
-}
-
-/* Circular Logo Badge (150px circle with crisp white backing) */
-.login-wrapper img,
-.top img,
-header + img,
-body > img:first-of-type,
-.circle-logo,
-.crest-hero,
-.hero-crest {
-  width: 150px !important;
-  height: 150px !important;
-  max-width: 150px !important;
-  max-height: 150px !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  display: block;
-  margin: 0 auto 16px;
+  font-family: 'Inter', sans-serif;
   background: #FFFFFF;
-  border: 2px solid var(--accent-bronze) !important;
-  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.15);
+  color: #3B135C;
+  line-height: 1.5;
+  position: relative;
+  min-height: 100vh;
 }
 
-/* Top Navigation Bar Circular Logo */
-.nav-logo-img {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  background: #FFFFFF;
+header, main, section, .hero, .menu, .grid, .container, .box, .top, footer {
+  position: relative;
+  z-index: 2;
 }
 
-/* Unified Top Navigation */
+/* White Top Navigation with Gold Border */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
-  background: var(--bg-surface) !important;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 24px;
+  background: #FFFFFF;
+  border-bottom: 2px solid #F5C518;
+  flex-wrap: wrap;
+  gap: 12px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -71,372 +39,144 @@ body > img:first-of-type,
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--violet-deep) !important;
+  color: #3B135C;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  font-size: 15px;
-}
-
-.topbar .logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--violet-deep);
-  color: #FFFFFF;
-  border: 1.5px solid var(--accent-bronze);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 3px;
   font-size: 16px;
 }
 
-.topbar nav {
+/* Round Circle Crest Logo in the Top Bar */
+.logo,
+.brand .logo,
+.brand img.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #F5C518;
+  background-color: #3B135C;
+  background-image: url("jemtrax-crest.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  object-fit: contain;
+  font-size: 0 !important;
+  color: transparent !important;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Large Round Circle Crest Logo on the Login Page */
+.top .logo,
+.login-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: block;
+  border: 2.5px solid #F5C518;
+  background: #3B135C;
+  object-fit: contain;
+  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.18);
+}
+
+nav {
   display: flex;
-  flex-wrap: wrap;
   gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 101;
 }
 
-.topbar nav a {
+nav a {
   text-decoration: none;
-  color: var(--text-muted) !important;
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.topbar nav a:hover,
-.topbar nav a.active {
-  color: var(--violet-deep) !important;
-  font-weight: 700;
-  border-bottom: 2px solid var(--violet-deep);
-  padding-bottom: 2px;
-}
-
-/* Layout & Crisp White Cards */
-.page {
-  max-width: 960px;
-  margin: 24px auto;
-  padding: 0 16px;
-}
-
-.card,
-.pkg-card,
-.pro-btn {
-  background: var(--bg-surface) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.1);
-}
-
-.card {
-  margin-bottom: 18px;
-  padding: 22px;
-}
-
-.pro-btn {
-  margin-bottom: 0;
-  padding: 15px 18px;
-}
-
-.pro-btn:hover {
-  border-color: var(--violet-deep) !important;
-}
-
-.icon-circle {
-  background: #F4E6FA !important;
-  border-color: var(--border-subtle) !important;
-  color: var(--violet-deep) !important;
-}
-
-/* High-Contrast Headings & Descriptions */
-h1, h2, h3,
-.pkg-card h2,
-.pkg-card h3,
-.pro-btn h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  color: var(--violet-deep) !important;
-  margin-top: 0;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-
-p, .muted,
-.pkg-card p,
-.pro-btn p,
-.hero p {
-  color: var(--text-muted) !important;
-  font-size: 14px;
-}
-
-/* Special Badges */
-.badge-warm {
-  display: inline-block;
-  background: #F4E6FA !important;
-  color: var(--violet-deep) !important;
-  border: 1px solid var(--border-subtle) !important;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+  color: #3B135C;
   font-weight: 600;
-  margin-bottom: 8px;
-}
-
-/* Primary Action Buttons */
-button, .btn {
-  display: inline-block;
-  background: var(--violet-deep) !important;
-  color: #FFFFFF !important;
-  border: 1px solid var(--violet-deep) !important;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-weight: 700;
   font-size: 14px;
-  text-decoration: none;
-  text-align: center;
+  padding: 6px 10px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: 0.2s;
 }
 
-button:hover, .btn:hover {
-  background: var(--violet-hover) !important;
-  transform: translateY(-1px);
+nav a:hover,
+nav a.active {
+  color: #3B135C;
+  background: #F5C518;
+  border-radius: 8px;
 }
 
-/* Secondary Buttons */
-.btn-ghost {
-  background: transparent !important;
-  color: var(--violet-deep) !important;
-  border: 1.5px solid var(--violet-deep) !important;
-}
-
-.btn-ghost:hover {
-  background: #F4E6FA !important;
-  color: var(--violet-deep) !important;
-}
-
-.btn-full {
+/* Professional Photo Sizing */
+img:not(.logo):not(.login-logo) {
+  display: block;
   width: 100%;
-  display: block;
+  max-width: 560px;
+  height: 240px;
+  object-fit: cover;
+  margin: 16px auto;
+  border-radius: 14px;
+  border: 2px solid #F5C518;
+  box-shadow: 0 6px 18px rgba(59, 19, 92, 0.12);
 }
 
-/* Forms, Labels & Inputs */
-.form-group {
-  margin-bottom: 14px;
-  text-align: left;
+.card img {
+  max-width: 100%;
+  height: 200px;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
 }
 
-label {
-  display: block;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--text-main) !important;
-  margin-bottom: 6px;
+/* White Cards with Gold Borders */
+.pro-btn, .card, .container, .box {
+  background: #FFFFFF;
+  border: 1.5px solid #F5C518;
+  box-shadow: 0 4px 16px rgba(59, 19, 92, 0.08);
 }
 
+/* Form Inputs & Royal Purple Buttons */
 input, select, textarea {
   width: 100%;
-  padding: 12px;
-  border: 1.5px solid var(--border-subtle) !important;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border: 1.5px solid #3B135C;
   border-radius: 10px;
+  font-family: 'Inter', sans-serif;
   font-size: 14px;
-  font-family: inherit;
-  color: var(--text-main) !important;
-  background: var(--bg-input) !important;
-  color-scheme: light;
-}
-
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #24162B !important;
-  -webkit-box-shadow: 0 0 0px 1000px #FAF4FD inset !important;
-  transition: background-color 5000s ease-in-out 0s;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #846A91 !important;
-  opacity: 1;
+  background: #FFFFFF;
+  color: #3B135C;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--violet-deep) !important;
+  border-color: #F5C518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.3);
 }
 
-/* File Upload Box */
-.file-upload-box {
-  border: 1.5px dashed var(--violet-deep) !important;
-  background: var(--bg-input) !important;
-  border-radius: 12px;
-  padding: 14px;
-  text-align: left;
-}
-
-input[type="file"] {
-  color: var(--text-main) !important;
-  border: none !important;
-  padding: 4px 0 !important;
-}
-
-input[type="file"]::file-selector-button {
-  background: var(--violet-deep);
+button, .btn-primary {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: #3B135C;
   color: #FFFFFF;
-  border: none;
-  padding: 7px 12px;
-  border-radius: 8px;
-  font-weight: 700;
-  margin-right: 10px;
-  cursor: pointer;
-}
-
-.file-hint {
-  font-size: 12px;
-  color: var(--text-muted) !important;
-  margin: 6px 0 0;
-}
-
-/* Package Grid */
-.packages-2x2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  margin-top: 16px;
-}
-
-.pkg-card {
-  overflow: hidden;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-}
-
-.pkg-card img {
-  width: 100%;
-  height: 185px;
-  object-fit: cover;
-}
-
-.pkg-body {
-  padding: 20px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.pkg-card h2 {
-  font-size: 26px;
-  margin-bottom: 6px;
-}
-
-/* Photo Gallery Grid */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 16px;
-}
-
-@media (max-width: 600px) {
-  .photo-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.photo-grid img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
+  border: 2px solid #F5C518;
   border-radius: 10px;
-}
-
-/* FAQ Accordion */
-details.faq-item {
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 12px 0;
-}
-
-details.faq-item:last-child {
-  border-bottom: none;
-}
-
-details.faq-item summary {
-  font-weight: 600;
-  color: var(--violet-deep) !important;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-details.faq-item p {
-  margin: 8px 0 0;
-  color: var(--text-muted) !important;
-  font-size: 14px;
-}
-
-/* Booking Modal Popup */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(36, 22, 43, 0.65);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.modal-box {
-  background: var(--bg-surface) !important;
-  color: var(--text-main) !important;
-  max-width: 440px;
-  width: 100%;
-  border-radius: 14px;
-  padding: 24px;
-  position: relative;
-  border: 1.5px solid var(--violet-deep);
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: none !important;
-  border: none !important;
-  font-size: 24px;
-  cursor: pointer;
-  color: var(--violet-deep) !important;
-  padding: 0;
-}
-
-/* Floating WhatsApp Pill */
-.whatsapp-float {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--violet-deep) !important;
-  color: #FFFFFF !important;
-  border: 1.5px solid var(--accent-bronze) !important;
-  padding: 11px 18px;
-  border-radius: 50px;
-  text-decoration: none;
   font-weight: 700;
-  font-size: 13px;
-  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.25);
-  z-index: 999;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.whatsapp-float:hover {
-  background: var(--violet-hover) !important;
+button:hover, .btn-primary:hover {
+  background: #F5C518;
+  color: #3B135C;
+  border-color: #3B135C;
 }
 
-/* Unified Footer */
+/* Royal Purple & Gold Footer */
 footer {
-  background: #D289E8 !important;
-  color: var(--text-main) !important;
-  border-top: 1px solid var(--border-subtle);
+  background: #3B135C;
+  color: #FFFFFF;
+  border-top: 3px solid #F5C518;
   text-align: center;
   padding: 20px 16px;
   margin-top: 48px;
@@ -444,6 +184,5 @@ footer {
 }
 
 footer p {
-  color: var(--text-main) !important;
-  margin: 3px 0;
+  margin: 4px 0;
 }

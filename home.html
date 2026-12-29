@@ -84,15 +84,15 @@
       });
 
       if (role === "Customer") {
-        document.getElementById("loginHeading").innerText = "Customer Sign In";
+        document.getElementById("loginHeading").innerText = "Sign In";
         document.getElementById("loginSub").innerText = "Sign in to book your table & experience";
         document.getElementById("nameLabel").innerText = "Your Name *";
         document.getElementById("uName").placeholder = "Enter your full name";
         document.getElementById("phoneGroup").style.display = "block";
-        document.getElementById("passLabel").innerText = "4-Digit PIN *";
+        document.getElementById("passLabel").innerText = "6-Digit PIN *";
         document.getElementById("guestBtn").style.display = "block";
       } else if (role === "Business") {
-        document.getElementById("loginHeading").innerText = "Collaborating Business Login";
+        document.getElementById("loginHeading").innerText = "Employer Login";
         document.getElementById("loginSub").innerText = "For partner restaurants, spas & lodges";
         document.getElementById("nameLabel").innerText = "Business Name *";
         document.getElementById("uName").placeholder = "e.g. Harties Sunset Lodge";
@@ -100,7 +100,7 @@
         document.getElementById("passLabel").innerText = "Partner Access Code *";
         document.getElementById("guestBtn").style.display = "none";
       } else if (role === "Owner") {
-        document.getElementById("loginHeading").innerText = "Owner / Admin Login";
+        document.getElementById("loginHeading").innerText = "Admin Login";
         document.getElementById("loginSub").innerText = "Jemtrax Management (Anthea & Jorison)";
         document.getElementById("nameLabel").innerText = "Owner Name *";
         document.getElementById("uName").placeholder = "Anthea or Jorison";
@@ -123,7 +123,7 @@
 
       if (currentRole === "Customer") {
         if (!phone || pass.length < 4) {
-          msg.innerText = "Please enter your Phone number and a 4-digit PIN.";
+          msg.innerText = "Please enter your Phone number and a 6-digit PIN.";
           return;
         }
         localStorage.setItem("jemtrax_user", JSON.stringify({ role: "Customer", name, phone }));

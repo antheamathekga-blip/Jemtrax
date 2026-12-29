@@ -1,15 +1,15 @@
 :root {
-  --bg-page: #F8F6FC;           /* Very light, airy lavender-purple page background */
-  --bg-surface: #FFFFFF;        /* Crisp white cards and topbar */
-  --border-subtle: #E5E1EC;     /* Subtle soft lavender-stone border */
-  --brand-primary: #3E4C47;     /* Kept: Calm slate-olive */
-  --brand-hover: #2E3935;       /* Kept: Darker slate-olive */
-  --accent-bronze: #A68A64;     /* Kept: Warm brushed bronze */
-  --accent-bronze-hover: #8E7452; /* Kept: Darker warm bronze */
-  --accent-sage: #7B877E;       /* Kept: Soft sage */
-  --lavender-tint: #F1EDF8;     /* Very light purple tint for subtle highlights */
-  --text-main: #2C302E;
-  --text-muted: #686E6B;
+  --bg-page: #16121E;             /* Deep midnight-plum dark background */
+  --bg-surface: #211B2D;          /* Elevated dark plum-charcoal cards & topbar */
+  --bg-input: #1A1524;            /* Recessed dark input fields */
+  --border-subtle: #352C47;       /* Muted dark violet border */
+  --brand-primary: #3E4C47;       /* Slate-olive badge & floating button */
+  --brand-hover: #2E3935;
+  --accent-bronze: #A68A64;       /* Warm brushed bronze primary buttons & borders */
+  --accent-bronze-hover: #B89B74; /* Brighter bronze on dark hover */
+  --accent-lavender: #C9BBE0;     /* Soft lavender for headings & active links */
+  --text-main: #F2EFF7;           /* Crisp off-white text */
+  --text-muted: #AFA6BF;          /* Muted lavender-grey for subtitles */
 }
 
 * {
@@ -18,13 +18,13 @@
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: var(--bg-page) !important;
   color: var(--text-main);
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.55;
 }
 
-/* Circular Logo Badge (Keeps logo neat at 150px circle) */
+/* Circular Logo Badge (150px circle with crisp white backing) */
 .login-wrapper img,
 .top img,
 header + img,
@@ -42,7 +42,7 @@ body > img:first-of-type,
   margin: 0 auto 16px;
   background: #FFFFFF;
   border: 2px solid var(--accent-bronze) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
 }
 
 /* Top Navigation Bar Circular Logo */
@@ -52,9 +52,10 @@ body > img:first-of-type,
   border-radius: 50%;
   object-fit: cover;
   display: block;
+  background: #FFFFFF;
 }
 
-/* Unified Top Navigation */
+/* Unified Dark Top Navigation */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -72,7 +73,7 @@ body > img:first-of-type,
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--brand-primary);
+  color: var(--text-main);
   font-weight: 700;
   letter-spacing: 1.5px;
   font-size: 15px;
@@ -108,31 +109,55 @@ body > img:first-of-type,
 
 .topbar nav a:hover,
 .topbar nav a.active {
-  color: var(--brand-primary);
+  color: var(--accent-lavender);
   font-weight: 600;
   border-bottom: 2px solid var(--accent-bronze);
   padding-bottom: 2px;
 }
 
-/* Layout & Cards */
+/* Layout & Elevated Dark Cards */
 .page {
   max-width: 900px;
   margin: 24px auto;
   padding: 0 16px;
 }
 
-.card {
-  background: var(--bg-surface);
+.card,
+.pro-btn {
+  background: var(--bg-surface) !important;
   margin-bottom: 18px;
   padding: 22px;
   border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.pro-btn {
+  margin-bottom: 0;
+  padding: 15px 18px;
+}
+
+.pro-btn:hover {
+  border-color: var(--accent-bronze) !important;
+}
+
+.pro-btn h3 {
+  color: var(--text-main) !important;
+}
+
+.pro-btn p {
+  color: var(--text-muted) !important;
+}
+
+.icon-circle {
+  background: var(--bg-input) !important;
+  border-color: var(--accent-bronze) !important;
+  color: var(--accent-lavender) !important;
 }
 
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  color: var(--brand-primary);
+  color: var(--accent-lavender);
   margin-top: 0;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -143,12 +168,12 @@ h1, h2, h3 {
   font-size: 14px;
 }
 
-/* Special Badge (Keeps warm bronze text on subtle lavender-tinted pill) */
+/* Special Badge (Dark Plum with Warm Bronze Border) */
 .badge-warm {
   display: inline-block;
-  background: var(--lavender-tint);
-  color: #7A6242;
-  border: 1px solid #DFD3C0;
+  background: #2B233A;
+  color: #D9C3A3;
+  border: 1px solid var(--accent-bronze);
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -156,7 +181,7 @@ h1, h2, h3 {
   margin-bottom: 8px;
 }
 
-/* Primary Action Buttons (Kept: Warm Bronze) */
+/* Primary Action Buttons (Warm Bronze) */
 button, .btn {
   display: inline-block;
   background: var(--accent-bronze);
@@ -177,16 +202,16 @@ button:hover, .btn:hover {
   transform: translateY(-1px);
 }
 
-/* Secondary Buttons (Kept: Slate-Olive Outline with Light Purple Hover) */
+/* Secondary Buttons (Warm Bronze Outline on Dark) */
 .btn-ghost {
   background: transparent;
-  color: var(--brand-primary);
-  border: 1.5px solid var(--brand-primary);
+  color: var(--accent-lavender);
+  border: 1.5px solid var(--accent-bronze);
 }
 
 .btn-ghost:hover {
-  background: var(--lavender-tint);
-  color: var(--brand-primary);
+  background: #2B233A;
+  color: #FFFFFF;
 }
 
 .btn-full {
@@ -194,7 +219,7 @@ button:hover, .btn:hover {
   display: block;
 }
 
-/* Forms & Labels */
+/* Dark Forms & Inputs */
 .form-group {
   margin-bottom: 14px;
   text-align: left;
@@ -204,7 +229,7 @@ label {
   display: block;
   font-weight: 600;
   font-size: 13px;
-  color: var(--text-main);
+  color: var(--accent-lavender);
   margin-bottom: 5px;
 }
 
@@ -216,7 +241,11 @@ input, select, textarea {
   font-size: 14px;
   font-family: inherit;
   color: var(--text-main);
-  background: #FFFFFF;
+  background: var(--bg-input);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #7D748E;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -227,7 +256,7 @@ input:focus, select:focus, textarea:focus {
 /* File Upload Box (Job Seeker Page) */
 .file-upload-box {
   border: 1.5px dashed var(--accent-bronze);
-  background: var(--bg-page);
+  background: var(--bg-input);
   border-radius: 12px;
   padding: 14px;
   text-align: left;
@@ -235,7 +264,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .file-upload-box:hover {
-  background: var(--lavender-tint);
+  background: #282136;
 }
 
 /* 2x2 Package Grid */
@@ -258,7 +287,7 @@ input:focus, select:focus, textarea:focus {
   border-radius: 14px;
   overflow: hidden;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
 }
@@ -315,7 +344,7 @@ details.faq-item:last-child {
 
 details.faq-item summary {
   font-weight: 600;
-  color: var(--brand-primary);
+  color: var(--accent-lavender);
   cursor: pointer;
   font-size: 15px;
 }
@@ -326,12 +355,12 @@ details.faq-item p {
   font-size: 14px;
 }
 
-/* Booking Modal Popup */
+/* Dark Booking Modal Popup */
 .modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(25, 28, 27, 0.55);
+  background: rgba(10, 8, 15, 0.78);
   z-index: 1000;
   align-items: center;
   justify-content: center;
@@ -345,7 +374,7 @@ details.faq-item p {
   border-radius: 14px;
   padding: 24px;
   position: relative;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--accent-bronze);
 }
 
 .modal-close {
@@ -360,7 +389,7 @@ details.faq-item p {
   padding: 0;
 }
 
-/* Floating WhatsApp Pill (Kept: Slate-Olive with Warm Bronze Border) */
+/* Floating WhatsApp Pill */
 .whatsapp-float {
   position: fixed;
   bottom: 20px;
@@ -373,7 +402,7 @@ details.faq-item p {
   text-decoration: none;
   font-weight: 600;
   font-size: 13px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   z-index: 999;
 }
 
@@ -381,9 +410,9 @@ details.faq-item p {
   background: var(--brand-hover);
 }
 
-/* Unified Footer (Soft Very Light Purple Tint) */
+/* Unified Dark Footer */
 footer {
-  background: var(--lavender-tint);
+  background: #1B1626;
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
   text-align: center;

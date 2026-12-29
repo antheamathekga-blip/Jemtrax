@@ -1,13 +1,13 @@
 :root {
-  --bg-page: #2A0332;             /* Rich Deep Purple page background (derived from #36013F) */
-  --bg-surface: #3B0B47;          /* Elevated Deep Purple cards & topbar so text pops clearly */
-  --bg-input: #220229;            /* Recessed dark purple input fields */
-  --border-subtle: #6A1B7A;       /* Clear purple border so cards & inputs stand out */
-  --purple-main: #800080;         /* Classic Purple (#800080) from your swatch */
-  --purple-bright: #9E2A9E;       /* Brighter purple hover & accent border */
-  --accent-bronze: #C5A476;       /* Kept: Warm brushed bronze for subtle highlights & logo ring */
-  --text-main: #FFFFFF;           /* Crisp pure white text for maximum readability */
-  --text-muted: #E6D6EC;          /* Bright soft lavender-white for descriptions (high contrast) */
+  --bg-page: #DF9CF4;             /* Middle swatch from your Violent Violets palette */
+  --bg-surface: #FFFFFF;          /* Crisp white cards & topbar so content pops cleanly */
+  --bg-input: #FAF4FD;            /* Soft light lavender input fields */
+  --border-subtle: #C982DF;       /* Coordinated violet border */
+  --violet-deep: #6E2B85;         /* Rich violet for primary buttons & headings */
+  --violet-hover: #561E69;        /* Darker violet on button hover */
+  --accent-bronze: #A68A64;       /* Warm brushed bronze ring on your circular logo */
+  --text-main: #24162B;           /* Deep plum-charcoal for sharp readability */
+  --text-muted: #573E63;          /* Muted plum-grey for subtitles */
 }
 
 * {
@@ -40,7 +40,7 @@ body > img:first-of-type,
   margin: 0 auto 16px;
   background: #FFFFFF;
   border: 2px solid var(--accent-bronze) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.15);
 }
 
 /* Top Navigation Bar Circular Logo */
@@ -53,7 +53,7 @@ body > img:first-of-type,
   background: #FFFFFF;
 }
 
-/* Unified Deep Purple Top Navigation */
+/* Unified Top Navigation */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -71,7 +71,7 @@ body > img:first-of-type,
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #FFFFFF !important;
+  color: var(--violet-deep) !important;
   font-weight: 700;
   letter-spacing: 1.5px;
   font-size: 15px;
@@ -81,7 +81,7 @@ body > img:first-of-type,
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--purple-main);
+  background: var(--violet-deep);
   color: #FFFFFF;
   border: 1.5px solid var(--accent-bronze);
   display: flex;
@@ -107,13 +107,13 @@ body > img:first-of-type,
 
 .topbar nav a:hover,
 .topbar nav a.active {
-  color: #FFFFFF !important;
+  color: var(--violet-deep) !important;
   font-weight: 700;
-  border-bottom: 2px solid var(--purple-bright);
+  border-bottom: 2px solid var(--violet-deep);
   padding-bottom: 2px;
 }
 
-/* Layout & Elevated Deep Purple Cards */
+/* Layout & Crisp White Cards */
 .page {
   max-width: 960px;
   margin: 24px auto;
@@ -127,7 +127,7 @@ body > img:first-of-type,
   color: var(--text-main) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.1);
 }
 
 .card {
@@ -141,13 +141,13 @@ body > img:first-of-type,
 }
 
 .pro-btn:hover {
-  border-color: var(--purple-bright) !important;
+  border-color: var(--violet-deep) !important;
 }
 
 .icon-circle {
-  background: var(--purple-main) !important;
-  border-color: var(--accent-bronze) !important;
-  color: #FFFFFF !important;
+  background: #F4E6FA !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--violet-deep) !important;
 }
 
 /* High-Contrast Headings & Descriptions */
@@ -156,7 +156,7 @@ h1, h2, h3,
 .pkg-card h3,
 .pro-btn h3 {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  color: #FFFFFF !important;
+  color: var(--violet-deep) !important;
   margin-top: 0;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -170,12 +170,12 @@ p, .muted,
   font-size: 14px;
 }
 
-/* Special Badges (Purple Pill with Crisp White Text) */
+/* Special Badges */
 .badge-warm {
   display: inline-block;
-  background: var(--purple-main) !important;
-  color: #FFFFFF !important;
-  border: 1px solid var(--purple-bright) !important;
+  background: #F4E6FA !important;
+  color: var(--violet-deep) !important;
+  border: 1px solid var(--border-subtle) !important;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -183,12 +183,12 @@ p, .muted,
   margin-bottom: 8px;
 }
 
-/* Primary Action Buttons (Vibrant Purple #800080) */
+/* Primary Action Buttons */
 button, .btn {
   display: inline-block;
-  background: var(--purple-main) !important;
+  background: var(--violet-deep) !important;
   color: #FFFFFF !important;
-  border: 1.5px solid var(--purple-bright) !important;
+  border: 1px solid var(--violet-deep) !important;
   padding: 12px 18px;
   border-radius: 10px;
   font-weight: 700;
@@ -200,20 +200,20 @@ button, .btn {
 }
 
 button:hover, .btn:hover {
-  background: var(--purple-bright) !important;
+  background: var(--violet-hover) !important;
   transform: translateY(-1px);
 }
 
-/* Secondary Buttons (Crisp White/Lavender Outline on Deep Purple) */
+/* Secondary Buttons */
 .btn-ghost {
   background: transparent !important;
-  color: #FFFFFF !important;
-  border: 1.5px solid var(--purple-bright) !important;
+  color: var(--violet-deep) !important;
+  border: 1.5px solid var(--violet-deep) !important;
 }
 
 .btn-ghost:hover {
-  background: var(--purple-main) !important;
-  color: #FFFFFF !important;
+  background: #F4E6FA !important;
+  color: var(--violet-deep) !important;
 }
 
 .btn-full {
@@ -231,7 +231,7 @@ label {
   display: block;
   font-weight: 600;
   font-size: 13px;
-  color: #FFFFFF !important;
+  color: var(--text-main) !important;
   margin-bottom: 6px;
 }
 
@@ -242,34 +242,33 @@ input, select, textarea {
   border-radius: 10px;
   font-size: 14px;
   font-family: inherit;
-  color: #FFFFFF !important;
+  color: var(--text-main) !important;
   background: var(--bg-input) !important;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* Fixes browser autofill turning inputs white */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #FFFFFF !important;
-  -webkit-box-shadow: 0 0 0px 1000px #220229 inset !important;
+  -webkit-text-fill-color: #24162B !important;
+  -webkit-box-shadow: 0 0 0px 1000px #FAF4FD inset !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #C7B2D0 !important;
+  color: #846A91 !important;
   opacity: 1;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--purple-bright) !important;
+  border-color: var(--violet-deep) !important;
 }
 
-/* File Upload Box & "No file chosen" contrast */
+/* File Upload Box */
 .file-upload-box {
-  border: 1.5px dashed var(--purple-bright) !important;
+  border: 1.5px dashed var(--violet-deep) !important;
   background: var(--bg-input) !important;
   border-radius: 12px;
   padding: 14px;
@@ -277,15 +276,15 @@ input:focus, select:focus, textarea:focus {
 }
 
 input[type="file"] {
-  color: #FFFFFF !important;
+  color: var(--text-main) !important;
   border: none !important;
   padding: 4px 0 !important;
 }
 
 input[type="file"]::file-selector-button {
-  background: var(--purple-main);
+  background: var(--violet-deep);
   color: #FFFFFF;
-  border: 1px solid var(--purple-bright);
+  border: none;
   padding: 7px 12px;
   border-radius: 8px;
   font-weight: 700;
@@ -299,7 +298,7 @@ input[type="file"]::file-selector-button {
   margin: 6px 0 0;
 }
 
-/* 2x2 Package Grid */
+/* Package Grid */
 .packages-2x2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -366,7 +365,7 @@ details.faq-item:last-child {
 
 details.faq-item summary {
   font-weight: 600;
-  color: #FFFFFF !important;
+  color: var(--violet-deep) !important;
   cursor: pointer;
   font-size: 15px;
 }
@@ -382,7 +381,7 @@ details.faq-item p {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(18, 1, 22, 0.85);
+  background: rgba(36, 22, 43, 0.65);
   z-index: 1000;
   align-items: center;
   justify-content: center;
@@ -391,13 +390,13 @@ details.faq-item p {
 
 .modal-box {
   background: var(--bg-surface) !important;
-  color: #FFFFFF !important;
+  color: var(--text-main) !important;
   max-width: 440px;
   width: 100%;
   border-radius: 14px;
   padding: 24px;
   position: relative;
-  border: 1.5px solid var(--purple-bright);
+  border: 1.5px solid var(--violet-deep);
 }
 
 .modal-close {
@@ -408,7 +407,7 @@ details.faq-item p {
   border: none !important;
   font-size: 24px;
   cursor: pointer;
-  color: #FFFFFF !important;
+  color: var(--violet-deep) !important;
   padding: 0;
 }
 
@@ -417,7 +416,7 @@ details.faq-item p {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background: var(--purple-main) !important;
+  background: var(--violet-deep) !important;
   color: #FFFFFF !important;
   border: 1.5px solid var(--accent-bronze) !important;
   padding: 11px 18px;
@@ -425,18 +424,18 @@ details.faq-item p {
   text-decoration: none;
   font-weight: 700;
   font-size: 13px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(36, 22, 43, 0.25);
   z-index: 999;
 }
 
 .whatsapp-float:hover {
-  background: var(--purple-bright) !important;
+  background: var(--violet-hover) !important;
 }
 
-/* Unified Deep Purple Footer */
+/* Unified Footer */
 footer {
-  background: #220229 !important;
-  color: var(--text-muted) !important;
+  background: #D289E8 !important;
+  color: var(--text-main) !important;
   border-top: 1px solid var(--border-subtle);
   text-align: center;
   padding: 20px 16px;
@@ -445,5 +444,6 @@ footer {
 }
 
 footer p {
+  color: var(--text-main) !important;
   margin: 3px 0;
 }
